@@ -1,0 +1,31 @@
+Scopes
+  S0 file parent=- at examples/shadowing.cm:1:1
+  S1 prototype parent=S0 at examples/shadowing.cm:1:1
+  S2 function parent=S0 at examples/shadowing.cm:2:1
+  S3 function parent=S0 at examples/shadowing.cm:6:1
+  S4 block parent=S3 at examples/shadowing.cm:8:5
+  S5 for parent=S3 at examples/shadowing.cm:12:5
+  S6 block parent=S5 at examples/shadowing.cm:12:39
+Symbols
+  #1 function bump type=int scope=S0 at examples/shadowing.cm:1:5 signature=int (int)
+    prototype at examples/shadowing.cm:1:5
+    definition at examples/shadowing.cm:2:5
+  #2 parameter n type=int scope=S2 at examples/shadowing.cm:2:14
+  #3 function main type=int scope=S0 at examples/shadowing.cm:6:5 signature=int (void)
+    definition at examples/shadowing.cm:6:5
+  #4 local n type=int scope=S3 at examples/shadowing.cm:7:9
+  #5 local n type=int scope=S4 at examples/shadowing.cm:9:13
+  #6 local i type=int scope=S5 at examples/shadowing.cm:12:14
+  #7 local n type=int scope=S6 at examples/shadowing.cm:13:13
+References
+  variable n scope=S2 at examples/shadowing.cm:3:12 -> #2
+  variable n scope=S4 at examples/shadowing.cm:10:10 -> #5
+  call bump scope=S4 at examples/shadowing.cm:10:15 -> #1
+  variable n scope=S4 at examples/shadowing.cm:10:20 -> #5
+  variable i scope=S5 at examples/shadowing.cm:12:21 -> #6
+  variable i scope=S5 at examples/shadowing.cm:12:28 -> #6
+  variable i scope=S5 at examples/shadowing.cm:12:32 -> #6
+  variable i scope=S6 at examples/shadowing.cm:13:17 -> #6
+  call bump scope=S6 at examples/shadowing.cm:14:9 -> #1
+  variable n scope=S6 at examples/shadowing.cm:14:14 -> #7
+  variable n scope=S3 at examples/shadowing.cm:16:12 -> #4

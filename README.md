@@ -20,13 +20,14 @@ Linux x86-64, System V AMD64 ABI, ELF.
 
 ## Development status
 
-The handwritten lexer, parser and AST are approved for the M2 milestone. Semantic analysis, student IR, backend integration and the `cminorcc` driver are planned. The LLVM installation smoke test used hand-authored LLVM IR.
+The handwritten lexer, parser and AST are approved for the M2 milestone. Semantic analysis and the `cminorcc --check` and `--dump-symbols` actions are ready for M3 review. Student IR, assembly emission and the remaining compiler actions are planned. The LLVM installation smoke test used hand-authored LLVM IR.
 
 Run the front-end checks from the repository root.
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m tests.capture_frontend
+./cminorcc --check examples/shadowing.cm
+./cminorcc --dump-symbols examples/shadowing.cm
 ```
 
 See the [project status](docs/PROJECT_STATUS.md), [architecture](docs/architecture.md) and [verification plan](docs/implementation-plan.md).

@@ -9,12 +9,23 @@ Source → tokens → AST → semantic model → three-address IR → LLVM IR �
 | diagnostics, tokens | Immutable positions and half-open spans, structured source diagnostics, immutable tokens with original spelling. |
 | lexer | `lex(source, path) -> tuple[Token, ...]`. Ends with EOF for lookahead. Raises `SourceError` on lexical failure. |
 | parser, ast_nodes | `parse(tokens) -> Program`. Reports bounded syntax diagnostics via `SourceError`. Dump helpers return stable text. Group nodes preserve parentheses. |
-| semantics, symbols | Planned `analyze(program) -> SemanticModel`. Traverse file declarations in source order, reconcile definitions, record nested scopes and annotate expression types, lvalue status and resolved declaration IDs. |
+| semantics, symbols | `analyze(program) -> SemanticModel`. Traverse file declarations in source order, reconcile definitions, record nested scopes and retain expression categories, lvalue status and resolved declarations. |
 | ir, ir_generator, ir_validator | Planned `generate_ir(model) -> ModuleIR` and `validate_ir(module)`. Immutable declarations and explicit basic blocks, terminators, variable accesses and temporaries. |
 | llvm_backend | Planned `emit_llvm(module) -> str`. Consume validated student IR using i32, signed operations, i1 branch conditions and zero-extension for int booleans. |
-| driver | Planned stage dispatch, file handling, installed-version reporting and atomic output. Invoke llc via structured arguments. Demonstrate assembly and linking separately. |
+| driver | `main(argv) -> int` validates `--check` and `--dump-symbols` through semantics. Later milestones add the remaining actions, installed-version reporting and atomic assembly output. |
 
 Capture operands before evaluating subsequent side effects. Use branches for logical operators, with both paths storing a normalized result in a compiler-owned slot before joining. A loop carries explicit break and continue destinations. For-loop continue targets the update block. llvm_backend owns all LLVM-specific formatting and mapping.
+
+## Semantic output contract
+
+`SemanticModel` retains the program and indexes analysis by the identity of nodes from that AST. The numeric symbol and scope identities come from source traversal order and are deterministic for the same program. Python object identities serve only as index keys.
+
+- `declaration(node)` resolves each function declaration or definition, named parameter, and local to its symbol. Compatible function declarations share a symbol, with the definition retained on that symbol.
+- `expression(node)` gives the int or void result category, modifiable-lvalue flag, and underlying variable symbol for identifier lvalues. Groups preserve all three. A name in direct callee position is a function designator. Its reference is available in `references[id(call.callee)]`.
+- `jump_targets[id(jump)]` identifies the innermost loop AST node for break or continue. The loop's own syntax tells the IR generator which continuation point to construct.
+- Scope records retain lexical parents and all final bindings for inspection. Use the recorded reference for a particular occurrence in IR generation. Looking up a spelling in a final scope table could resolve a declaration introduced after the occurrence.
+
+The parameter scope and outermost body share a scope. Nested blocks and for statements introduce child scopes. A local becomes visible at its declarator before its initializer. Calls and variables use the same lexical lookup, so a local can hide a function and make a call invalid. Discarded expressions, including for initializer and update expressions, accept void results. A void function may fall through. M4 will materialize its implicit return when constructing the CFG.
 
 ## Interpretation and compatibility
 

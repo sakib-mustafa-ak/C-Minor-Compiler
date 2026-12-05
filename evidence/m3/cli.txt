@@ -1,0 +1,11 @@
+./cminorcc --check examples/shadowing.cm
+Expected: exit 0, silent. Observed: exit=0, stdout characters=0, stderr characters=0
+./cminorcc --dump-symbols examples/shadowing.cm
+Expected: exit 0, symbol dump on stdout. Observed: exit=0, stdout characters=1644, stderr characters=0
+./cminorcc --check examples/invalid-forward-call.cm
+Expected: exit 1, NAME_ERROR at 2:12 on stderr. Observed: exit=1, stdout characters=0, stderr characters=103
+./cminorcc --check <temporary-directory>/boundary.cm
+Expected: exit 0, silent, no .s. Observed: exit=0, stdout characters=0, stderr characters=0
+Assembly present after check: False
+Fixture: 32768 bytes, 5200 non-EOF tokens, 2048 characters on longest line.
+Fixture includes 32 definitions, six parameters per helper, 64 locals in main, and 16 nested blocks with 16 parenthesized expression levels.

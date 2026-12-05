@@ -1,0 +1,24 @@
+test_controlled_depth_and_iterative_dump (tests.test_frontend.FrontendTests.test_controlled_depth_and_iterative_dump) ... ok
+test_dangling_else_and_loop_jumps (tests.test_frontend.FrontendTests.test_dangling_else_and_loop_jumps) ... ok
+test_directives_and_splices (tests.test_frontend.FrontendTests.test_directives_and_splices) ... ok
+test_dumps_and_ast_spans (tests.test_frontend.FrontendTests.test_dumps_and_ast_spans) ... ok
+test_for_alternatives (tests.test_frontend.FrontendTests.test_for_alternatives) ... ok
+test_frontend_capacity_minima (tests.test_frontend.FrontendTests.test_frontend_capacity_minima) ... ok
+test_functions_parameters_blocks_and_calls (tests.test_frontend.FrontendTests.test_functions_parameters_blocks_and_calls) ... ok
+test_left_associativity (tests.test_frontend.FrontendTests.test_left_associativity) ... ok
+test_line_endings_comment_boundaries_and_spans (tests.test_frontend.FrontendTests.test_line_endings_comment_boundaries_and_spans) ... ok
+test_literals (tests.test_frontend.FrontendTests.test_literals) ... ok
+test_other_lexical_failures (tests.test_frontend.FrontendTests.test_other_lexical_failures) ... ok
+test_precedence_and_assignment (tests.test_frontend.FrontendTests.test_precedence_and_assignment) ... ok
+test_punctuators (tests.test_frontend.FrontendTests.test_punctuators) ... ok
+test_recovery_is_bounded_and_never_returns_ast (tests.test_frontend.FrontendTests.test_recovery_is_bounded_and_never_returns_ast) ... ok
+test_reserved_keywords (tests.test_frontend.FrontendTests.test_reserved_keywords) ... ok
+test_syntax_errors (tests.test_frontend.FrontendTests.test_syntax_errors) ... ok
+test_targeted_source_cases (tests.test_m2_audit.M2AuditTests.test_targeted_source_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.062s
+
+OK
+Distinct source inputs across both test modules: 219
+Capacity fixture: 32768 bytes, 5200 non-EOF tokens, 2048 characters on the longest line
