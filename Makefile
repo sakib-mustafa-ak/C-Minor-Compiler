@@ -24,3 +24,7 @@ verify: build test robustness demo
 
 stage:
 	$(PYTHON) scripts/stage_release.py build/submission
+
+.PHONY: studio
+studio:
+	$(PYTHON) -m studio.server

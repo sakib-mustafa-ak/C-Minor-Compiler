@@ -1,6 +1,6 @@
 # Submission staging manifest
 
-Run `make stage` to create `build/submission`. This is a review directory. Final archive creation and release decisions require review after the compulsory technical gate.
+The original M6 staging directory remains preserved. To prepare a separate v1.0 directory, run `python3 scripts/stage_release.py build/release-v1.0`. The showcase package is named `C-Minor-Compiler-v1.0.zip`. The bundled CLI version remains `cminorcc 0.5.0 (C Minor SRS 1.0)`. Course review remains open. The ZIP’s companion `.sha256` records its content hash, and its `.revision.txt` records the source commit. The ZIP itself contains per-file `SHA256SUMS`.
 
 | Staged content | Purpose |
 |---|---|
@@ -10,6 +10,8 @@ Run `make stage` to create `build/submission`. This is a review directory. Final
 | evidence/showcase/ | Source, five text stages, assembly, object, ELF executable, actual exit and inspection, diagnostics and commands |
 | evidence/environment/ | Separately labeled initial environment smoke test |
 | evidence/m2/ through evidence/m6/ | Milestone results, functional and robustness reports and clean-copy verification |
+| studio/, evidence/studio/ | Optional loopback explorer, local assets, QA and screenshots |
+| presentation/ | Slide content and verified Studio screenshots |
 | SHA256SUMS | Hash inventory for every allowed file in the staging directory |
 
 The staging script copies explicit paths from the repository. It leaves out credentials, original specification files, Git metadata, Python caches, local scratch files and all other build outputs. The evidence directory retains required assembly, object and executable files. The clean-copy test starts with a separate source-only export to verify no dependence on recorded artifacts. [Allowlist](../scripts/stage_release.py) · [Build and audit commands](REPRODUCIBILITY.md)

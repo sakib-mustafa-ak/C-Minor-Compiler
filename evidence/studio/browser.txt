@@ -1,0 +1,2 @@
+Edge browser workflows passed: editor, check/compile, token selection, AST expansion, symbols, IR/CFG, LLVM/assembly downloads, trusted run, diagnostic source navigation, keyboard tabs/dialog, verification dialog, 1366×768/1920×1080, non-loopback page requests blocked.
+Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0

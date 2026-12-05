@@ -8,8 +8,8 @@
 | M4 | Technically approved based on reported IR and validation evidence. | 31 regression methods passed and the boundary fixture passed the IR CLI. See docs/M4_REVIEW.md and evidence/m4/. |
 | M5 | Technically approved from reported native, regression, boundary, determinism and failure evidence. | 42 native cases, 40 suite methods, complete showcase and full-pipeline boundary. See docs/M5_REVIEW.md and evidence/m5/. |
 | M6 | Technically approved based on the reported verification and staging evidence. | 118 functional cases, 163 timed robustness cases, 42 regression methods and a network-denied clean-copy verification. See docs/M6_REVIEW.md and evidence/m6/. |
-| M7 | Deferred | Optional Studio is gated on baseline verification. |
-| M8 | Pending | Submission manifest and presentation. |
+| M7 | Technically and visually approved for the showcase freeze. | See docs/M7_REVIEW.md and evidence/studio/ for browser, integration and regression evidence. |
+| M8 | v1.0 showcase package frozen. Academic acceptance pending. | Submission manifest, presentation, student checklist and viva preparation. |
 
 Python 3.12.3, LLVM 18.1.3, GCC 13.3.0 and GNU Binutils 2.42 were verified locally. LLVM 18.1.3 compatibility was verified with compiler-generated LLVM IR and 42 native execution cases. The 98-row traceability ledger records the individual evidence and outstanding checks.
 
@@ -33,3 +33,5 @@ M4 AI assistance covered design, code, tests, verification evidence and document
 M5 AI assistance covered LLVM lowering, CLI integration, tests, source-derived expected results, evidence and documentation. Technical approval was granted. Independent student source inspection and ownership verification remain pending.
 
 M6 AI assistance covered the adversarial audit, two defect fixes and regressions, verification, documentation and staging. Machine-assisted audits do not constitute personal student implementation or ownership review. The student technically approved M6 for its milestone commit. Independent inspection, student ownership and academic acceptance remain outstanding.
+
+M6 was committed as `439ca47b79dcc8ff2f7431e6a7a3a55fecb6b03b`. The existing `build/submission` copy was preserved and its 116 listed SHA256 checksums verified. The Studio and release documents were prepared on `feature/studio`. The compulsory compiler implementation and tests match the M6 baseline.

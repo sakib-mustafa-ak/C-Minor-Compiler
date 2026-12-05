@@ -26,7 +26,9 @@ docs/IR_REFERENCE.md docs/KNOWN_LIMITATIONS.md docs/LANGUAGE.md docs/LLVM_LOWERI
 docs/M2_REVIEW.md docs/M3_REVIEW.md docs/M4_REVIEW.md docs/M5_REVIEW.md docs/M6_REVIEW.md
 docs/PROJECT_STATUS.md docs/REPRODUCIBILITY.md docs/SHOWCASE.md docs/SUBMISSION_MANIFEST.md
 docs/TESTING.md docs/USER_GUIDE.md docs/architecture.md docs/implementation-plan.md
-docs/studio-design.md docs/traceability.csv
+docs/studio-design.md docs/traceability.csv docs/STUDIO.md docs/M7_REVIEW.md
+docs/STUDENT_REVIEW_CHECKLIST.md docs/VIVA_PREPARATION.md
+presentation/SHOWCASE_CONTENT.md
 """.split()
 EVIDENCE = {
     "environment": "smoke smoke-result.txt smoke.ll smoke.o smoke.s toolchain.txt",
@@ -35,15 +37,31 @@ EVIDENCE = {
     "m4": "cases.json diagnostic.txt frontend-regression.txt frontend.ir.txt shadowing.ir.txt showcase.ir.txt suite.txt verification.txt",
     "m5": "arithmetic.txt boundary.txt determinism.txt environment.txt frontend-regression.txt native-cases.json suite.txt",
     "m6": "acceptance.json robustness.json clean-copy.txt",
+    "studio": "browser.txt core-regression.txt integration.txt offline-pipeline.txt",
     "showcase": "source.cm tokens.txt ast.txt symbols.txt student-ir.txt backend.ll output.s output.o "
                 "executable execution-result.txt executable-inspection.txt diagnostics.txt reproduction-commands.txt",
 }
 
 
+STUDIO = """
+studio/__init__.py studio/browser_check.cjs studio/pipeline.py studio/runner.py
+studio/server.py studio/test_studio.py studio/trusted-examples.json
+studio/examples/evaluation-order.cm studio/examples/factorial.cm studio/examples/loops.cm
+studio/examples/mutual-recursion.cm studio/examples/short-circuit.cm
+studio/static/index.html studio/static/studio.css studio/static/studio.js
+""".split()
+SCREENSHOTS = """
+studio-diagnostics-1366.png studio-projector-1920.png studio-student-ir-1366.png
+studio-verification-1366.png studio-workspace-1366.png
+""".split()
+
+
 def inventory(source_only):
     paths = list(CORE)
     if not source_only:
-        paths += DOCUMENTS
+        paths += DOCUMENTS + STUDIO
+        paths += [f"presentation/assets/{name}" for name in SCREENSHOTS]
+        paths += [f"evidence/studio/{name}" for name in SCREENSHOTS]
         paths += [f"evidence/{stage}/{name}" for stage, names in EVIDENCE.items() for name in names.split()]
     return sorted(paths)
 

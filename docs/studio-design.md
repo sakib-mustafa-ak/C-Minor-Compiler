@@ -1,6 +1,6 @@
 # CMinor Studio design
 
-Status is finalized design, deferred implementation. Start after the compulsory compiler and verification are complete.
+The approved design is implemented in the optional Studio on `feature/studio`. The compulsory Stage M6 baseline was preserved before Studio work.
 
 | Role | Color |
 |---|---|
