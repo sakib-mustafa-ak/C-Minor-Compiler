@@ -5,7 +5,8 @@
 | M1 | Environment verified | Existing evidence in evidence/environment/ and the rerun in evidence/m2/environment.txt. |
 | M2 | Approved by the student after the architectural and targeted audit review. | 17 unittest methods passed across 219 distinct inputs. The targeted audit passed 79 of 79. See docs/M2_REVIEW.md and evidence/m2/audit.json. See evidence/m2/tests.txt, tokens.txt, ast.txt and diagnostic.txt. |
 | M3 | Technically approved to proceed based on implementation and verification evidence. | 74 distinct semantic cases and 24 suite methods passed. See docs/M3_REVIEW.md and evidence/m3/. |
-| M4–M6 | Pending | Student IR, LLVM lowering, remaining CLI actions, release tests and submission documentation. |
+| M4 | Technically approved based on reported IR and validation evidence. | 31 regression methods passed and the boundary fixture passed the IR CLI. See docs/M4_REVIEW.md and evidence/m4/. |
+| M5–M6 | Pending | LLVM lowering, remaining CLI actions, native tests and submission documentation. |
 | M7 | Deferred | Optional Studio is gated on baseline verification. |
 | M8 | Pending | Submission manifest and presentation. |
 
@@ -20,8 +21,10 @@ Python 3.12.3, LLVM 18.1.3, GCC 13.3.0 and GNU Binutils 2.42 were verified local
 
 ## Open work
 
-No failing M2 tests remain. Syntax recovery is bounded at file-level function boundaries and can miss later errors inside the same malformed function. The parser currently caps active statement/expression nesting at 128. The combined capacity fixture passed lexing, parsing and semantic analysis through the CLI. Full-pipeline boundary verification, timed robustness checks and native execution remain open.
+No failing M2 tests remain. Syntax recovery is bounded at file-level function boundaries and can miss later errors inside the same malformed function. The parser currently caps active statement/expression nesting at 128. The combined capacity fixture passed lexing, parsing, semantic analysis, IR generation and IR validation through the CLI. Full-pipeline boundary verification, timed robustness checks and native execution remain open.
 
 AI assistance includes SRS review, planning, drafting M2 code and tests, auditing the front end, fixing two lexer defects, and capturing evidence. The student approved proceeding from M2 after reviewing the reported audit and regression evidence. The assistant produced that evidence. Personal implementation and the compulsory ownership walkthrough still require separate evidence.
 
 M3 AI assistance included semantic design, drafting the analyzer and CLI, authoring fixtures, running tests and generating reports. The student technically approved M3 based on the reported implementation and verification evidence. Independent source inspection and student ownership verification remain outstanding.
+
+M4 AI assistance covered design, code, tests, verification evidence and documentation. Independent student ownership verification remains open. The student technically approved M4 based on the reported IR, evaluator, validator, regression and boundary evidence. This does not constitute independent source inspection or ownership verification.

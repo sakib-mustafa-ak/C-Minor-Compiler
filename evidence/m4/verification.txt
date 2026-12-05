@@ -1,0 +1,8 @@
+Test-only evaluator: 32 passed, 0 failed.
+Malformed IR validator: 23 rejected, 0 unexpectedly accepted.
+Repeated CLI IR dumps matched for showcase.cm, frontend.cm and shadowing.cm.
+Showcase expected 0, test-only evaluator observed 0.
+Invalid example: expected exit 1, observed 1, empty stdout.
+Boundary: 32768 ASCII bytes, 5200 non-EOF tokens, 32 definitions.
+Fixture also contains six parameters per helper, 64 locals in one block, 16 block and expression nesting levels and a 2048-character line.
+Boundary CLI: expected exit 0, observed 0, no .s file.

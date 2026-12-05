@@ -1,0 +1,36 @@
+function #1 twice(v2:int) -> int
+  parameter v2 n:int
+  entry.0:
+    t1 = read v2
+    t2 = t1 * 2
+    return t2
+end
+function #3 main() -> int
+  local v4 total:int
+  local v5 i:int
+  entry.0:
+    write v4, 0
+    write v5, 0
+    jump for.cond.1
+  for.cond.1:
+    t1 = read v5
+    t2 = t1 < 3
+    branch t2 ? for.body.2 : for.end.4
+  for.body.2:
+    t3 = read v4
+    t4 = read v5
+    t5 = call #1(t4)
+    t6 = t3 + t5
+    write v4, t6
+    jump for.update.3
+  for.update.3:
+    t7 = read v5
+    t8 = t7 + 1
+    write v5, t8
+    jump for.cond.1
+  for.end.4:
+    t9 = read v4
+    t10 = t9 == 6
+    t11 = t10 == 0
+    return t11
+end

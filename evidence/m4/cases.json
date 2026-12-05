@@ -1,0 +1,336 @@
+{
+  "test_only_evaluation": [
+    {
+      "case": "arithmetic",
+      "expected": 11,
+      "observed": 11,
+      "passed": true
+    },
+    {
+      "case": "signed comparison",
+      "expected": 5,
+      "observed": 5,
+      "passed": true
+    },
+    {
+      "case": "operand capture",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "case": "argument capture",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "case": "both operands and chained assignments",
+      "expected": 79,
+      "observed": 79,
+      "passed": true
+    },
+    {
+      "case": "nested calls",
+      "expected": 8,
+      "observed": 8,
+      "passed": true
+    },
+    {
+      "case": "skipped assignments",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "case": "skipped calls",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "case": "taken calls",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "nested logic as value and argument",
+      "expected": 71,
+      "observed": 71,
+      "passed": true
+    },
+    {
+      "case": "captured value across logical join",
+      "expected": 4,
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "case": "shadowing and for storage",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "case": "nested loop jumps",
+      "expected": 4,
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "case": "nested if, else and early returns",
+      "expected": 24,
+      "observed": 24,
+      "passed": true
+    },
+    {
+      "case": "direct recursion",
+      "expected": 120,
+      "observed": 120,
+      "passed": true
+    },
+    {
+      "case": "mutual recursion",
+      "expected": 11,
+      "observed": 11,
+      "passed": true
+    },
+    {
+      "case": "six arguments",
+      "expected": 21,
+      "observed": 21,
+      "passed": true
+    },
+    {
+      "case": "void calls and fallthrough",
+      "expected": 6,
+      "observed": 6,
+      "passed": true
+    },
+    {
+      "case": "boundary",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "case": "long left chain",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "case": "for(;;)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(;;i=i+1)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(;i<2;)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(;i<2;i=i+1)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(i=0;;)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(i=0;;i=i+1)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(i=0;i<2;)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(i=0;i<2;i=i+1)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;;)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;;i=i+1)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;i<2;)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;i<2;i=i+1)",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    }
+  ],
+  "validator_rejections": [
+    {
+      "case": 1,
+      "expected_message_contains": "duplicate block",
+      "observed": "main: empty or duplicate block label 'entry'",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "expected_message_contains": "unknown branch target",
+      "observed": "main: entry: unknown branch target 'missing'",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "expected_message_contains": "missing or invalid terminator",
+      "observed": "main: entry: missing or invalid terminator",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "expected_message_contains": "misplaced terminator",
+      "observed": "main: entry: invalid instruction or misplaced terminator",
+      "passed": true
+    },
+    {
+      "case": 5,
+      "expected_message_contains": "undefined temporary",
+      "observed": "main: entry: undefined temporary t1",
+      "passed": true
+    },
+    {
+      "case": 6,
+      "expected_message_contains": "temporary t1 is not available",
+      "observed": "main: entry: temporary t1 is not available",
+      "passed": true
+    },
+    {
+      "case": 7,
+      "expected_message_contains": "duplicate temporary definition",
+      "observed": "main: entry: invalid or duplicate temporary definition",
+      "passed": true
+    },
+    {
+      "case": 8,
+      "expected_message_contains": "unknown slot",
+      "observed": "main: entry: unknown slot 7",
+      "passed": true
+    },
+    {
+      "case": 9,
+      "expected_message_contains": "unknown callee",
+      "observed": "main: entry: unknown callee #99",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "expected_message_contains": "call arity",
+      "observed": "main: entry: call arity disagrees with main",
+      "passed": true
+    },
+    {
+      "case": 11,
+      "expected_message_contains": "call result",
+      "observed": "main: entry: call result disagrees with main",
+      "passed": true
+    },
+    {
+      "case": 12,
+      "expected_message_contains": "return category",
+      "observed": "main: entry: return category disagrees with function signature",
+      "passed": true
+    },
+    {
+      "case": 13,
+      "expected_message_contains": "invalid integer operand",
+      "observed": "main: entry: invalid integer operand",
+      "passed": true
+    },
+    {
+      "case": 14,
+      "expected_message_contains": "constant outside",
+      "observed": "main: entry: constant outside signed 32-bit range",
+      "passed": true
+    },
+    {
+      "case": 15,
+      "expected_message_contains": "invalid binary operator",
+      "observed": "main: entry: invalid binary operator '&&'",
+      "passed": true
+    },
+    {
+      "case": 16,
+      "expected_message_contains": "invalid unary operator",
+      "observed": "main: entry: invalid unary operator 'bad'",
+      "passed": true
+    },
+    {
+      "case": 17,
+      "expected_message_contains": "unreachable blocks",
+      "observed": "main: function contains unreachable blocks",
+      "passed": true
+    },
+    {
+      "case": 18,
+      "expected_message_contains": "branch to function entry",
+      "observed": "main: entry: branch to function entry",
+      "passed": true
+    },
+    {
+      "case": 19,
+      "expected_message_contains": "duplicate function",
+      "observed": "invalid or duplicate function identity/name: f",
+      "passed": true
+    },
+    {
+      "case": 20,
+      "expected_message_contains": "disagrees with parameter storage",
+      "observed": "main: parameter list disagrees with parameter storage",
+      "passed": true
+    },
+    {
+      "case": 21,
+      "expected_message_contains": "reused declaration identity",
+      "observed": "main: reused declaration identity 1",
+      "passed": true
+    },
+    {
+      "case": 22,
+      "expected_message_contains": "temporary t1 is not available",
+      "observed": "main: join: temporary t1 is not available",
+      "passed": true
+    },
+    {
+      "case": 23,
+      "expected_message_contains": "may be read before a write",
+      "observed": "main: join: merge slot -1 may be read before a write",
+      "passed": true
+    }
+  ]
+}

@@ -10,11 +10,11 @@ Source → tokens → AST → semantic model → three-address IR → LLVM IR �
 | lexer | `lex(source, path) -> tuple[Token, ...]`. Ends with EOF for lookahead. Raises `SourceError` on lexical failure. |
 | parser, ast_nodes | `parse(tokens) -> Program`. Reports bounded syntax diagnostics via `SourceError`. Dump helpers return stable text. Group nodes preserve parentheses. |
 | semantics, symbols | `analyze(program) -> SemanticModel`. Traverse file declarations in source order, reconcile definitions, record nested scopes and retain expression categories, lvalue status and resolved declarations. |
-| ir, ir_generator, ir_validator | Planned `generate_ir(model) -> ModuleIR` and `validate_ir(module)`. Immutable declarations and explicit basic blocks, terminators, variable accesses and temporaries. |
+| ir, ir_generator, ir_validator | `generate_ir(model) -> ir.Module` and `validate_ir(module)`. Immutable function and block definitions, structured instructions, variable storage and explicit terminators. See the [instruction reference](IR_REFERENCE.md). |
 | llvm_backend | Planned `emit_llvm(module) -> str`. Consume validated student IR using i32, signed operations, i1 branch conditions and zero-extension for int booleans. |
-| driver | `main(argv) -> int` validates `--check` and `--dump-symbols` through semantics. Later milestones add the remaining actions, installed-version reporting and atomic assembly output. |
+| driver | `main(argv) -> int` supports `--check`, `--dump-symbols` and validated `--dump-ir`. Later milestones add the remaining actions, installed-version reporting and atomic assembly output. |
 
-Capture operands before evaluating subsequent side effects. Use branches for logical operators, with both paths storing a normalized result in a compiler-owned slot before joining. A loop carries explicit break and continue destinations. For-loop continue targets the update block. llvm_backend owns all LLVM-specific formatting and mapping.
+Capture operands before evaluating subsequent side effects. Use branches for logical operators, with both paths storing a normalized result in a compiler-owned slot before joining. A loop carries explicit break and continue destinations. For-loop continue targets the update block. The generator skips statements after a terminating path and discards disconnected blocks. The validator checks definition order and dominance and rejects a merge read that can be reached without a write. The planned llvm_backend will own LLVM-specific formatting and mapping.
 
 ## Semantic output contract
 
@@ -34,3 +34,5 @@ The grammar permits an empty translation unit syntactically. The semantic pass e
 The lexer resets directive position at every physical LF or CRLF, including newlines inside comments. It diagnoses non-ASCII characters even in comments under CM-LEX-006. It treats a bare CR as unsupported whitespace. The keyword inventory was checked against the [C23 reference](https://www.cppreference.com/c/keyword).
 
 LLVM 23.1.3 is the SRS reference release. EXT-004 permits the installed LLVM 18.1.3 after target and compatibility verification. The environment smoke test passed with the prescribed flags. Compiler-generated cross-feature compatibility is an M5/M6 verification item.
+
+The finalized [Studio design](studio-design.md) is recorded for later implementation.
