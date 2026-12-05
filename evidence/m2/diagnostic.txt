@@ -1,0 +1,1 @@
+examples/invalid-directive.cm:2:1: error [UNSUPPORTED_PREPROCESSING_DIRECTIVE]: preprocessing directives are outside C Minor

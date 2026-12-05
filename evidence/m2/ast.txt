@@ -1,0 +1,88 @@
+Program @examples/frontend.cm:2:1-12:1
+  functions
+    Function @examples/frontend.cm:2:1-2:16
+      return_type 'int'
+      name Name @examples/frontend.cm:2:5-2:10
+        spelling 'twice'
+      parameters
+        Parameter @examples/frontend.cm:2:11-2:14
+          name None
+      body None
+    Function @examples/frontend.cm:3:1-3:35
+      return_type 'int'
+      name Name @examples/frontend.cm:3:5-3:10
+        spelling 'twice'
+      parameters
+        Parameter @examples/frontend.cm:3:11-3:16
+          name Name @examples/frontend.cm:3:15-3:16
+            spelling 'n'
+      body Block @examples/frontend.cm:3:18-3:35
+        items
+          Return @examples/frontend.cm:3:20-3:33
+            expression Binary @examples/frontend.cm:3:27-3:32
+              operator '*'
+              left Name @examples/frontend.cm:3:27-3:28
+                spelling 'n'
+              right Integer @examples/frontend.cm:3:31-3:32
+                value 2
+    Function @examples/frontend.cm:5:1-11:2
+      return_type 'int'
+      name Name @examples/frontend.cm:5:5-5:9
+        spelling 'main'
+      parameters ()
+      body Block @examples/frontend.cm:5:16-11:2
+        items
+          Local @examples/frontend.cm:6:5-6:19
+            name Name @examples/frontend.cm:6:9-6:14
+              spelling 'total'
+            initializer Integer @examples/frontend.cm:6:17-6:18
+              value 0
+          For @examples/frontend.cm:7:5-9:6
+            initializer Local @examples/frontend.cm:7:10-7:20
+              name Name @examples/frontend.cm:7:14-7:15
+                spelling 'i'
+              initializer Integer @examples/frontend.cm:7:18-7:19
+                value 0
+            condition Binary @examples/frontend.cm:7:21-7:26
+              operator '<'
+              left Name @examples/frontend.cm:7:21-7:22
+                spelling 'i'
+              right Integer @examples/frontend.cm:7:25-7:26
+                value 3
+            update Assignment @examples/frontend.cm:7:28-7:37
+              target Name @examples/frontend.cm:7:28-7:29
+                spelling 'i'
+              value Binary @examples/frontend.cm:7:32-7:37
+                operator '+'
+                left Name @examples/frontend.cm:7:32-7:33
+                  spelling 'i'
+                right Integer @examples/frontend.cm:7:36-7:37
+                  value 1
+            body Block @examples/frontend.cm:7:39-9:6
+              items
+                ExpressionStatement @examples/frontend.cm:8:9-8:34
+                  expression Assignment @examples/frontend.cm:8:9-8:33
+                    target Name @examples/frontend.cm:8:9-8:14
+                      spelling 'total'
+                    value Binary @examples/frontend.cm:8:17-8:33
+                      operator '+'
+                      left Name @examples/frontend.cm:8:17-8:22
+                        spelling 'total'
+                      right Call @examples/frontend.cm:8:25-8:33
+                        callee Name @examples/frontend.cm:8:25-8:30
+                          spelling 'twice'
+                        arguments
+                          Name @examples/frontend.cm:8:31-8:32
+                            spelling 'i'
+          Return @examples/frontend.cm:10:5-10:30
+            expression Binary @examples/frontend.cm:10:12-10:29
+              operator '=='
+              left Group @examples/frontend.cm:10:12-10:24
+                expression Binary @examples/frontend.cm:10:13-10:23
+                  operator '=='
+                  left Name @examples/frontend.cm:10:13-10:18
+                    spelling 'total'
+                  right Integer @examples/frontend.cm:10:22-10:23
+                    value 6
+              right Integer @examples/frontend.cm:10:28-10:29
+                value 0

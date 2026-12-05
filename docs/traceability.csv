@@ -1,0 +1,99 @@
+Requirement ID,Requirement summary,Implementation file,Implementation reference,Test or inspection ID,Expected result,Observed result,Status,Evidence path,Outstanding issue
+CM-SCP-001,Accept the compulsory profile and preserve defined behavior,,,,Accept the compulsory profile and preserve defined behavior,,NOT_STARTED,,Verification pending
+CM-SCP-002,Demonstrate personal student implementation of compulsory stages,,,,Demonstrate personal student implementation of compulsory stages,,NOT_STARTED,,Verification pending
+CM-SCP-003,Accept a single self-contained source file without preprocessing,,,,Accept a single self-contained source file without preprocessing,,NOT_STARTED,,Verification pending
+CM-SCP-004,"Generate assembly and demonstrate native assembly, link and execution",,,,"Generate assembly and demonstrate native assembly, link and execution",,NOT_STARTED,,Verification pending
+CM-SCP-005,Document C Minor and C23 distinctions,,,,Document C Minor and C23 distinctions,,NOT_STARTED,,Verification pending
+CM-SCP-006,Demonstrate every stage with a loop and function call,,,,Demonstrate every stage with a loop and function call,,NOT_STARTED,,Verification pending
+CM-SCP-007,Use approved dependencies and provide reproduction steps,,,,Use approved dependencies and provide reproduction steps,,NOT_STARTED,,Verification pending
+EXT-001,Use an approved implementation language,,,,Use an approved implementation language,,NOT_STARTED,,Verification pending
+EXT-002,"Own lexical, grammar, AST and recovery logic",,,,"Own lexical, grammar, AST and recovery logic",,NOT_STARTED,,Verification pending
+EXT-003,"Own semantic checks, student IR and backend lowering",,,,"Own semantic checks, student IR and backend lowering",,NOT_STARTED,,Verification pending
+EXT-004,Select one approved backend and verify release compatibility,,,M1 rerun of Appendix C smoke test,Select one approved backend and verify release compatibility,LLVM 18.1.3 produced assembly linked to an x86-64 ELF executable with exit 0,REVIEW_REQUIRED,evidence/m2/environment.txt,Verify compiler-generated LLVM compatibility in M5 and M6
+EXT-005,Keep source semantics student-owned and distinguish backend optimization,,,,Keep source semantics student-owned and distinguish backend optimization,,NOT_STARTED,,Verification pending
+EXT-006,Assemble and link generated artifacts only,,,,Assemble and link generated artifacts only,,NOT_STARTED,,Verification pending
+EXT-007,Prohibit source preprocessing,,,,Prohibit source preprocessing,,NOT_STARTED,,Verification pending
+EXT-008,Provide student-owned reproducible build and test workflows,,,,Provide student-owned reproducible build and test workflows,,NOT_STARTED,,Verification pending
+EXT-009,Disclose assistance and demonstrate student ownership,,,,Disclose assistance and demonstrate student ownership,,NOT_STARTED,,Verification pending
+EXT-010,Require no project runtime or external user functions,,,,Require no project runtime or external user functions,,NOT_STARTED,,Verification pending
+CM-LANG-001,Restrict types to int objects and int or void function returns,,,,Restrict types to int objects and int or void function returns,,NOT_STARTED,,Verification pending
+CM-LANG-002,"Require exact main, compatible definitions and no globals",,,,"Require exact main, compatible definitions and no globals",,NOT_STARTED,,Verification pending
+CM-LANG-003,"Support visible functions, zero to six parameters and recursion",,,,"Support visible functions, zero to six parameters and recursion",,NOT_STARTED,,Verification pending
+CM-LANG-004,"Check scalar locals, scope uniqueness and shadowing",,,,"Check scalar locals, scope uniqueness and shadowing",,NOT_STARTED,,Verification pending
+CM-LANG-005,Use process status as execution output without predefined printing,,,,Use process status as execution output without predefined printing,,NOT_STARTED,,Verification pending
+CM-LANG-006,Report exclusions and limits in capabilities,,,,Report exclusions and limits in capabilities,,NOT_STARTED,,Verification pending
+CM-LEX-001,Recognize ASCII identifiers and distinguish reserved keywords,compiler/lexer.py,Lexer.scan / Lexer.token,test_line_endings_comment_boundaries_and_spans; test_reserved_keywords; M2AuditTests.test_targeted_source_cases,Recognize ASCII identifiers and distinguish reserved keywords,Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-LEX-002,Accept only in-range decimal integer spellings,compiler/lexer.py,Lexer.scan / Lexer.token,test_literals; M2AuditTests.test_targeted_source_cases,Accept only in-range decimal integer spellings,Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-LEX-003,Scan ASCII whitespace and comments without merging tokens,compiler/lexer.py,Lexer.scan / Lexer.token,test_line_endings_comment_boundaries_and_spans; test_other_lexical_failures; M2AuditTests.test_targeted_source_cases,Scan ASCII whitespace and comments without merging tokens,Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-LEX-004,Match punctuation longest-first and reject unsupported forms,compiler/lexer.py,Lexer.scan / Lexer.token,test_punctuators; M2AuditTests.test_targeted_source_cases,Match punctuation longest-first and reject unsupported forms,Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-LEX-005,Recognize directive position and reject directive markers,compiler/lexer.py,Lexer.scan / Lexer.token,test_directives_and_splices; M2AuditTests.test_targeted_source_cases,Recognize directive position and reject directive markers,Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-LEX-006,Reject splices and non-ASCII source with correct LF and CRLF locations,compiler/lexer.py,Lexer.scan / Lexer.token,test_directives_and_splices; test_other_lexical_failures; M2AuditTests.test_targeted_source_cases,Reject splices and non-ASCII source with correct LF and CRLF locations,Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-LEX-007,"Diagnose malformed, unknown and unterminated tokens",compiler/lexer.py,Lexer.scan / Lexer.token,test_other_lexical_failures; test_literals; test_frontend_capacity_minima; M2AuditTests.test_targeted_source_cases,"Diagnose malformed, unknown and unterminated tokens",Relevant front-end checks passed,PASS,evidence/m2/tests.txt; evidence/m2/audit.json,
+CM-SYN-001,Implement Appendix A grammar and precedence,compiler/parser.py; compiler/ast_nodes.py,Parser; Program; dump_ast,FrontendTests; M2AuditTests.test_targeted_source_cases,Implement Appendix A grammar and precedence,Parser and AST checks passed,PASS,evidence/m2/tests.txt; evidence/m2/ast.txt; evidence/m2/audit.json,
+CM-SYN-002,Build an inspectable AST,compiler/parser.py; compiler/ast_nodes.py,Parser; Program; dump_ast,FrontendTests; M2AuditTests.test_targeted_source_cases,Build an inspectable AST,Parser and AST checks passed,PASS,evidence/m2/tests.txt; evidence/m2/ast.txt; evidence/m2/audit.json,
+CM-SYN-003,Retain spans and provide deterministic AST dump mode,compiler/parser.py; compiler/ast_nodes.py,Parser; Program; dump_ast,FrontendTests; M2AuditTests.test_targeted_source_cases,Retain spans and provide deterministic AST dump mode,Parser and AST checks passed,REVIEW_REQUIRED,evidence/m2/tests.txt; evidence/m2/ast.txt; evidence/m2/audit.json,Verify --dump-ast through released command
+CM-SYN-004,Allow declarations only in permitted positions and bind nearest else,compiler/parser.py; compiler/ast_nodes.py,Parser; Program; dump_ast,FrontendTests; M2AuditTests.test_targeted_source_cases,Allow declarations only in permitted positions and bind nearest else,Parser and AST checks passed,PASS,evidence/m2/tests.txt; evidence/m2/ast.txt; evidence/m2/audit.json,
+CM-SYN-005,Bound recovery and reject invalid input without assembly,compiler/parser.py; compiler/ast_nodes.py,Parser; Program; dump_ast,FrontendTests; M2AuditTests.test_targeted_source_cases,Bound recovery and reject invalid input without assembly,Parser and AST checks passed,REVIEW_REQUIRED,evidence/m2/tests.txt; evidence/m2/ast.txt; evidence/m2/audit.json,Verify suppression and preservation of final assembly through driver
+CM-SEM-001,"Resolve uses in file, function, nested and for scopes",,,,"Resolve uses in file, function, nested and for scopes",,NOT_STARTED,,Verification pending
+CM-SEM-002,"Check declaration order, duplicates, shadowing and definition compatibility",,,,"Check declaration order, duplicates, shadowing and definition compatibility",,NOT_STARTED,,Verification pending
+CM-SEM-003,Classify expressions and enforce modifiable int lvalues and void restrictions,,,,Classify expressions and enforce modifiable int lvalues and void restrictions,,NOT_STARTED,,Verification pending
+CM-SEM-004,"Check calls, jumps, returns, main and final return",,,,"Check calls, jumps, returns, main and final return",,NOT_STARTED,,Verification pending
+CM-SEM-005,Prevent backend emission after semantic failure,,,,Prevent backend emission after semantic failure,,NOT_STARTED,,Verification pending
+CM-SEM-006,Provide reproducible symbol and resolution dumps,,,,Provide reproducible symbol and resolution dumps,,NOT_STARTED,,Verification pending
+CM-SEM-007,"Avoid requiring proof of initialization, termination or absence of undefined behavior",,,,"Avoid requiring proof of initialization, termination or absence of undefined behavior",,NOT_STARTED,,Verification pending
+CM-EXP-001,Support all Appendix A expression forms,,,,Support all Appendix A expression forms,,NOT_STARTED,,Verification pending
+CM-EXP-002,"Enforce precedence, associativity and assignment targets",,,,"Enforce precedence, associativity and assignment targets",,NOT_STARTED,,Verification pending
+CM-EXP-003,Normalize logical results and test conditions against zero,,,,Normalize logical results and test conditions against zero,,NOT_STARTED,,Verification pending
+CM-EXP-004,Preserve signed division and remainder semantics on defined inputs,,,,Preserve signed division and remainder semantics on defined inputs,,NOT_STARTED,,Verification pending
+CM-EXP-005,Short-circuit logical operands,,,,Short-circuit logical operands,,NOT_STARTED,,Verification pending
+CM-EXP-006,Evaluate operands and arguments left to right and assignment RHS before store,,,,Evaluate operands and arguments left to right and assignment RHS before store,,NOT_STARTED,,Verification pending
+CM-EXP-007,Preserve sequencing through student IR and backend IL,,,,Preserve sequencing through student IR and backend IL,,NOT_STARTED,,Verification pending
+CM-EXP-008,Represent defined signed 32-bit results in lowered IR,,,,Represent defined signed 32-bit results in lowered IR,,NOT_STARTED,,Verification pending
+CM-STM-001,Support all compulsory statement forms,,,,Support all compulsory statement forms,,NOT_STARTED,,Verification pending
+CM-STM-002,Support all for alternatives and initializer scope,,,,Support all for alternatives and initializer scope,,NOT_STARTED,,Verification pending
+CM-STM-003,Enforce loop-only jumps and correct destinations,,,,Enforce loop-only jumps and correct destinations,,NOT_STARTED,,Verification pending
+CM-STM-004,"Support function forms, recursion and exact main",,,,"Support function forms, recursion and exact main",,NOT_STARTED,,Verification pending
+CM-STM-005,Enforce return forms and void fallthrough,,,,Enforce return forms and void fallthrough,,NOT_STARTED,,Verification pending
+CM-STM-006,Require a final top-level int return expression,,,,Require a final top-level int return expression,,NOT_STARTED,,Verification pending
+CM-IR-001,Document and expose an independent student IR,,,,Document and expose an independent student IR,,NOT_STARTED,,Verification pending
+CM-IR-002,"Represent variables, temporaries, operations and control flow",,,,"Represent variables, temporaries, operations and control flow",,NOT_STARTED,,Verification pending
+CM-IR-003,Preserve explicit CFG and consistent labels and definitions,,,,Preserve explicit CFG and consistent labels and definitions,,NOT_STARTED,,Verification pending
+CM-IR-004,Provide deterministic custom IR dumps,,,,Provide deterministic custom IR dumps,,NOT_STARTED,,Verification pending
+CM-CG-001,Lower student IR to valid textual backend IL,,,,Lower student IR to valid textual backend IL,,NOT_STARTED,,Verification pending
+CM-CG-002,"Lower storage, values, branches, calls and returns",,,,"Lower storage, values, branches, calls and returns",,NOT_STARTED,,Verification pending
+CM-CG-003,Use signed i32 and normalized boolean values in LLVM,,,,Use signed i32 and normalized boolean values in LLVM,,NOT_STARTED,,Verification pending
+CM-CG-004,Generate assembly through the backend and build a working executable,,,,Generate assembly through the backend and build a working executable,,NOT_STARTED,,Verification pending
+CM-CG-005,Identify and restrict backend selection,,,,Identify and restrict backend selection,,NOT_STARTED,,Verification pending
+CM-CG-006,Use the prescribed baseline llc flags,,,,Use the prescribed baseline llc flags,,NOT_STARTED,,Verification pending
+CM-CG-007,Propagate failures and preserve assembly with atomic replacement,,,,Propagate failures and preserve assembly with atomic replacement,,NOT_STARTED,,Verification pending
+CM-CG-008,Export main and use ordinary Linux startup,,,,Export main and use ordinary Linux startup,,NOT_STARTED,,Verification pending
+CM-CG-009,Own the student IR lowering helpers,,,,Own the student IR lowering helpers,,NOT_STARTED,,Verification pending
+CM-CLI-001,Ship cminorcc with single-input assembly mode,,,,Ship cminorcc with single-input assembly mode,,NOT_STARTED,,Verification pending
+CM-CLI-002,Implement all required driver options,,,,Implement all required driver options,,NOT_STARTED,,Verification pending
+CM-CLI-003,Enforce action compatibility and output destinations,,,,Enforce action compatibility and output destinations,,NOT_STARTED,,Verification pending
+CM-CLI-004,"Report capabilities, exact backend version and limits",,,,"Report capabilities, exact backend version and limits",,NOT_STARTED,,Verification pending
+CM-CLI-005,Use specified exit codes and streams,,,,Use specified exit codes and streams,,NOT_STARTED,,Verification pending
+CM-DIA-001,Provide structured error locations and backend details,,,,Provide structured error locations and backend details,,NOT_STARTED,,Verification pending
+CM-DIA-002,Distinguish required diagnostic categories,,,,Distinguish required diagnostic categories,,NOT_STARTED,,Verification pending
+CM-DIA-003,Reject directives while honoring comments and diagnose excluded features,,,,Reject directives while honoring comments and diagnose excluded features,,NOT_STARTED,,Verification pending
+CM-DIA-004,Control error recovery and operational failures,,,,Control error recovery and operational failures,,NOT_STARTED,,Verification pending
+CM-NFR-001,Reproduce offline on Linux x86-64,,,,Reproduce offline on Linux x86-64,,NOT_STARTED,,Verification pending
+CM-NFR-002,Support all required input and complexity minima,,,test_frontend_capacity_minima,Support all required input and complexity minima,Combined boundary fixture scanned and parsed successfully,REVIEW_REQUIRED,evidence/m2/tests.txt,Verify the same minima through the complete pipeline
+CM-NFR-003,Run at least 100 distinct robustness cases within per-case timeout,,,,Run at least 100 distinct robustness cases within per-case timeout,,NOT_STARTED,,Verification pending
+CM-NFR-004,"Make dumps, backend IL and assembly reproducible",,,,"Make dumps, backend IL and assembly reproducible",,NOT_STARTED,,Verification pending
+CM-NFR-005,Use structured subprocess arguments,,,,Use structured subprocess arguments,,NOT_STARTED,,Verification pending
+CM-VER-001,Track each compulsory ID with expected and observed evidence,,,,Track each compulsory ID with expected and observed evidence,,NOT_STARTED,,Verification pending
+CM-VER-002,Cover required constructs and failures across at least 50 cases,,,,Cover required constructs and failures across at least 50 cases,,NOT_STARTED,,Verification pending
+CM-VER-003,Execute complete native pipeline with reviewed expected outcomes,,,,Execute complete native pipeline with reviewed expected outcomes,,NOT_STARTED,,Verification pending
+CM-VER-004,"Document reproducible commands, versions and statuses",,,,"Document reproducible commands, versions and statuses",,NOT_STARTED,,Verification pending
+CM-VER-005,Avoid undefined behavior and assert negative diagnostics,,,,Avoid undefined behavior and assert negative diagnostics,,NOT_STARTED,,Verification pending
+CM-VER-006,"Verify clean build, evidence, documents and ownership walkthrough",,,,"Verify clean build, evidence, documents and ownership walkthrough",,NOT_STARTED,,Verification pending
+CM-DEL-001,"Supply sources, command, dependencies, tests and reproduction steps",,,,"Supply sources, command, dependencies, tests and reproduction steps",,NOT_STARTED,,Verification pending
+CM-DEL-002,Supply user guide and language and driver contract,,,,Supply user guide and language and driver contract,,NOT_STARTED,,Verification pending
+CM-DEL-003,Supply developer report with implementation pointers,,,,Supply developer report with implementation pointers,,NOT_STARTED,,Verification pending
+CM-DEL-004,Supply full stage evidence and failure diagnostics,,,,Supply full stage evidence and failure diagnostics,,NOT_STARTED,,Verification pending
+CM-DEL-005,"Supply traceability, results, license and assistance disclosure",,,,"Supply traceability, results, license and assistance disclosure",,NOT_STARTED,,Verification pending
+CM-DEL-006,Make course submission self-contained,,,,Make course submission self-contained,,NOT_STARTED,,Verification pending
+CM-CHG-001,Require documented amendments for baseline changes,,,,Require documented amendments for baseline changes,,NOT_STARTED,,Verification pending
+CM-CHG-002,Preserve and identify baseline when extending,,,,Preserve and identify baseline when extending,,NOT_STARTED,,Verification pending
+CM-CHG-003,Add regression tests for corrected compulsory defects,,,,Add regression tests for corrected compulsory defects,,NOT_STARTED,,Verification pending

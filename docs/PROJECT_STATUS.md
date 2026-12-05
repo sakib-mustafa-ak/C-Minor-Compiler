@@ -1,0 +1,24 @@
+# Project status
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| M1 | Environment verified | Existing evidence in evidence/environment/ and the rerun in evidence/m2/environment.txt. |
+| M2 | Approved by the student after the architectural and targeted audit review. | 17 unittest methods passed across 219 distinct inputs. The targeted audit passed 79 of 79. See docs/M2_REVIEW.md and evidence/m2/audit.json. See evidence/m2/tests.txt, tokens.txt, ast.txt and diagnostic.txt. |
+| M3–M6 | Pending | Semantic checks, IR, LLVM lowering, CLI, release tests and submission documentation. |
+| M7 | Deferred | Optional Studio is gated on baseline verification. |
+| M8 | Pending | Submission manifest and presentation. |
+
+Python 3.12.3, LLVM 18.1.3, GCC 13.3.0 and GNU Binutils 2.42 were verified locally. Compatibility of compiler-generated LLVM IR is still open. The 98-row traceability ledger records the individual evidence and outstanding checks.
+
+## M2 review
+
+1. Run `python3 -m unittest discover -s tests -v` from the repository root. Run `python3 -m tests.capture_frontend` to reproduce the token, AST and diagnostic artifacts.
+2. Walk through lexer positions in compiler/lexer.py. Predict the tokens and columns for `int/**/x` and explain why a directive marker after a comment spanning a newline starts a directive.
+3. Walk through compiler/parser.py. Predict how `a = b = c + d * 2` nests and change a precedence test to check your prediction. Explain where the parser distinguishes an unnamed prototype parameter from an unnamed definition parameter.
+4. Inspect evidence/m2/ast.txt. Follow the for-loop initializer, update, and call in the body to their original source spans. Verify that the failed directive example identifies line 2, column 1.
+
+## Open work
+
+No failing M2 tests remain. Syntax recovery is bounded at file-level function boundaries and can miss later errors inside the same malformed function. The parser currently caps active statement/expression nesting at 128. The combined capacity fixture passed lexing and parsing. The driver, full-pipeline boundary verification, timed robustness checks and native execution remain open.
+
+AI assistance includes SRS review, planning, drafting M2 code and tests, auditing the front end, fixing two lexer defects, and capturing evidence. The student approved proceeding from M2 after reviewing the reported audit and regression evidence. The assistant produced that evidence. Personal implementation and the compulsory ownership walkthrough still require separate evidence.

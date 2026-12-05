@@ -1,0 +1,16 @@
+M1 environment rerun
+Python 3.12.3
+Ubuntu LLVM version 18.1.3, default target x86_64-pc-linux-gnu
+GCC 13.3.0
+GNU assembler 2.42
+
+With tmp assigned by mktemp -d:
+llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm evidence/environment/smoke.ll -o "$tmp/smoke.s"
+gcc -c "$tmp/smoke.s" -o "$tmp/smoke.o"
+gcc -no-pie "$tmp/smoke.o" -o "$tmp/smoke"
+file "$tmp/smoke"
+"$tmp/smoke"
+
+Expected: x86-64 ELF executable, process exit 0.
+Observed: 64-bit LSB x86-64 System V ELF executable, process exit 0.
+The input was hand-authored environment smoke-test LLVM IR.
