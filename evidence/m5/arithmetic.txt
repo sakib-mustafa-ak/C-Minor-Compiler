@@ -1,0 +1,96 @@
+$ ./cminorcc examples/arithmetic.cm -o build/arithmetic.s
+Expected exit: 0; observed exit: 0
+$ gcc -c build/arithmetic.s -o build/arithmetic.o
+Expected exit: 0; observed exit: 0
+$ gcc -no-pie build/arithmetic.o -o build/arithmetic
+Expected exit: 0; observed exit: 0
+$ ./build/arithmetic
+Expected exit: 0; observed exit: 0
+$ file build/arithmetic
+build/arithmetic: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8afffd70ec54e2c89a79c0c08d1c1b67082ce8a8, for GNU/Linux 3.2.0, not stripped
+$ readelf -h -s -d build/arithmetic
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x401020
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          13816 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         13
+  Size of section headers:           64 (bytes)
+  Number of section headers:         28
+  Section header string table index: 27
+
+Dynamic section at offset 0x2e48 contains 20 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000c (INIT)               0x401000
+ 0x000000000000000d (FINI)               0x40114c
+ 0x0000000000000019 (INIT_ARRAY)         0x403e38
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x403e40
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x4003a0
+ 0x0000000000000005 (STRTAB)             0x400408
+ 0x0000000000000006 (SYMTAB)             0x4003c0
+ 0x000000000000000a (STRSZ)              55 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000007 (RELA)               0x400468
+ 0x0000000000000008 (RELASZ)             48 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x400448
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x400440
+ 0x0000000000000000 (NULL)               0x0
+
+Symbol table '.dynsym' contains 3 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _[...]@GLIBC_2.34 (2)
+     2: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+
+Symbol table '.symtab' contains 33 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crt1.o
+     2: 000000000040037c    32 OBJECT  LOCAL  DEFAULT    4 __abi_tag
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+     4: 0000000000401060     0 FUNC    LOCAL  DEFAULT   12 deregister_tm_clones
+     5: 0000000000401090     0 FUNC    LOCAL  DEFAULT   12 register_tm_clones
+     6: 00000000004010d0     0 FUNC    LOCAL  DEFAULT   12 __do_global_dtors_aux
+     7: 0000000000404010     1 OBJECT  LOCAL  DEFAULT   23 completed.0
+     8: 0000000000403e40     0 OBJECT  LOCAL  DEFAULT   18 __do_global_dtor[...]
+     9: 0000000000401100     0 FUNC    LOCAL  DEFAULT   12 frame_dummy
+    10: 0000000000403e38     0 OBJECT  LOCAL  DEFAULT   17 __frame_dummy_in[...]
+    11: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS cminor
+    12: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    13: 000000000040207c     0 OBJECT  LOCAL  DEFAULT   16 __FRAME_END__
+    14: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS
+    15: 0000000000403e48     0 OBJECT  LOCAL  DEFAULT   19 _DYNAMIC
+    16: 0000000000402004     0 NOTYPE  LOCAL  DEFAULT   15 __GNU_EH_FRAME_HDR
+    17: 0000000000403fe8     0 OBJECT  LOCAL  DEFAULT   21 _GLOBAL_OFFSET_TABLE_
+    18: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_mai[...]
+    19: 0000000000404000     0 NOTYPE  WEAK   DEFAULT   22 data_start
+    20: 0000000000404010     0 NOTYPE  GLOBAL DEFAULT   22 _edata
+    21: 000000000040114c     0 FUNC    GLOBAL HIDDEN    13 _fini
+    22: 0000000000404000     0 NOTYPE  GLOBAL DEFAULT   22 __data_start
+    23: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+    24: 0000000000404008     0 OBJECT  GLOBAL HIDDEN    22 __dso_handle
+    25: 0000000000402000     4 OBJECT  GLOBAL DEFAULT   14 _IO_stdin_used
+    26: 0000000000404018     0 NOTYPE  GLOBAL DEFAULT   23 _end
+    27: 0000000000401050     5 FUNC    GLOBAL HIDDEN    12 _dl_relocate_sta[...]
+    28: 0000000000401020    38 FUNC    GLOBAL DEFAULT   12 _start
+    29: 0000000000404010     0 NOTYPE  GLOBAL DEFAULT   23 __bss_start
+    30: 0000000000401110    59 FUNC    GLOBAL DEFAULT   12 main
+    31: 0000000000404010     0 OBJECT  GLOBAL HIDDEN    22 __TMC_END__
+    32: 0000000000401000     0 FUNC    GLOBAL HIDDEN    11 _init

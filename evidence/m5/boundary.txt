@@ -1,0 +1,11 @@
+$ ./cminorcc build/m5-boundary.cm -o build/m5-boundary.s
+Expected exit: 0; observed exit: 0
+$ gcc -c build/m5-boundary.s -o build/m5-boundary.o
+Expected exit: 0; observed exit: 0
+$ gcc -no-pie build/m5-boundary.o -o build/m5-boundary
+Expected exit: 0; observed exit: 0
+$ ./build/m5-boundary
+Expected exit: 0; observed exit: 0
+Bytes: 32768; non-EOF tokens: 5200.
+32 definitions; six parameters per helper; 64 declarations in one block.
+16 nested block and expression levels; 2048-character longest line.

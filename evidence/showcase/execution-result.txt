@@ -1,0 +1,8 @@
+$ ./cminorcc evidence/showcase/source.cm -o evidence/showcase/output.s
+Expected exit: 0; observed exit: 0
+$ gcc -c evidence/showcase/output.s -o evidence/showcase/output.o
+Expected exit: 0; observed exit: 0
+$ gcc -no-pie evidence/showcase/output.o -o evidence/showcase/executable
+Expected exit: 0; observed exit: 0
+$ ./evidence/showcase/executable
+Expected exit: 0; observed exit: 0

@@ -1,0 +1,71 @@
+cp examples/showcase.cm evidence/showcase/source.cmFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc --dump-tokens evidence/showcase/source.cm > evidence/showcase/tokens.txtFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc --dump-ast evidence/showcase/source.cm > evidence/showcase/ast.txtFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc --dump-symbols evidence/showcase/source.cm > evidence/showcase/symbols.txtFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc --dump-ir evidence/showcase/source.cm > evidence/showcase/student-ir.txtFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc --emit-backend-ir evidence/showcase/source.cm > evidence/showcase/backend.llFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc evidence/showcase/source.cm -o evidence/showcase/output.sFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+gcc -c evidence/showcase/output.s -o evidence/showcase/output.oFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+gcc -no-pie evidence/showcase/output.o -o evidence/showcase/executableFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./evidence/showcase/executableFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+file evidence/showcase/executableFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+readelf -h -s -d evidence/showcase/executableFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc evidence/showcase/source.cm -o build/m5-showcase-repeat.sFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+cmp evidence/showcase/output.s build/m5-showcase-repeat.sFrom the repository root: python3 -m tests.capture_native
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+
+./cminorcc --check examples/invalid-forward-call.cm

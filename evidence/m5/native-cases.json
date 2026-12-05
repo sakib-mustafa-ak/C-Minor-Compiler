@@ -1,0 +1,1979 @@
+{
+  "distinct_inputs": 42,
+  "cases": [
+    {
+      "case": "B.1 precedence and comments",
+      "bytes": 213,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "B.2 prototype and recursion",
+      "bytes": 158,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "B.3 loops and shadowing",
+      "bytes": 344,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "B.4 void calls and arguments",
+      "bytes": 150,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "arithmetic",
+      "bytes": 96,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "signed comparison",
+      "bytes": 121,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "operand capture",
+      "bytes": 67,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "argument capture",
+      "bytes": 118,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "both operands and chained assignments",
+      "bytes": 136,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "nested calls",
+      "bytes": 147,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "skipped assignments",
+      "bytes": 56,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "skipped calls",
+      "bytes": 145,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "taken calls",
+      "bytes": 122,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "nested logic as value and argument",
+      "bytes": 167,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "captured value across logical join",
+      "bytes": 99,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "shadowing and for storage",
+      "bytes": 243,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "nested loop jumps",
+      "bytes": 327,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "nested if, else and early returns",
+      "bytes": 173,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "direct recursion",
+      "bytes": 127,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "mutual recursion",
+      "bytes": 206,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "six arguments",
+      "bytes": 157,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "void calls and fallthrough",
+      "bytes": 127,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "boundary",
+      "bytes": 32768,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "long left chain",
+      "bytes": 4423,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(;;)",
+      "bytes": 124,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(;;i=i+1)",
+      "bytes": 129,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(;i<2;)",
+      "bytes": 127,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(;i<2;i=i+1)",
+      "bytes": 132,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(i=0;;)",
+      "bytes": 127,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(i=0;;i=i+1)",
+      "bytes": 132,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(i=0;i<2;)",
+      "bytes": 130,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(i=0;i<2;i=i+1)",
+      "bytes": 135,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;;)",
+      "bytes": 131,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;;i=i+1)",
+      "bytes": 136,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;i<2;)",
+      "bytes": 134,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;i<2;i=i+1)",
+      "bytes": 139,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "arithmetic",
+      "bytes": 123,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "showcase",
+      "bytes": 771,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "frontend",
+      "bytes": 238,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "grouped assignment and restored variable",
+      "bytes": 106,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "ABI symbol collision avoidance",
+      "bytes": 130,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "signed quotients and remainders",
+      "bytes": 178,
+      "expected_exit": 0,
+      "runs": [
+        {
+          "command": [
+            "/home/sakib/projects/C-Minor-Compiler/cminorcc",
+            "case.cm",
+            "-o",
+            "case.s"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-c",
+            "case.s",
+            "-o",
+            "case.o"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "gcc",
+            "-no-pie",
+            "case.o",
+            "-o",
+            "case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "./case"
+          ],
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

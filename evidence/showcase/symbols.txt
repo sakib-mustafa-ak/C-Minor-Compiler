@@ -1,0 +1,62 @@
+Scopes
+  S0 file parent=- at evidence/showcase/source.cm:1:1
+  S1 function parent=S0 at evidence/showcase/source.cm:1:1
+  S2 function parent=S0 at evidence/showcase/source.cm:6:1
+  S3 function parent=S0 at evidence/showcase/source.cm:10:1
+  S4 for parent=S3 at evidence/showcase/source.cm:18:5
+  S5 block parent=S4 at evidence/showcase/source.cm:18:39
+  S6 block parent=S3 at evidence/showcase/source.cm:25:23
+  S7 block parent=S6 at evidence/showcase/source.cm:28:9
+Symbols
+  #1 function fact type=int scope=S0 at evidence/showcase/source.cm:1:5 signature=int (int)
+    definition at evidence/showcase/source.cm:1:5
+  #2 parameter n type=int scope=S1 at evidence/showcase/source.cm:1:14
+  #3 function combine type=int scope=S0 at evidence/showcase/source.cm:6:5 signature=int (int, int)
+    definition at evidence/showcase/source.cm:6:5
+  #4 parameter a type=int scope=S2 at evidence/showcase/source.cm:6:17
+  #5 parameter b type=int scope=S2 at evidence/showcase/source.cm:6:24
+  #6 function main type=int scope=S0 at evidence/showcase/source.cm:10:5 signature=int (void)
+    definition at evidence/showcase/source.cm:10:5
+  #7 local x type=int scope=S3 at evidence/showcase/source.cm:11:9
+  #8 local operand type=int scope=S3 at evidence/showcase/source.cm:12:9
+  #9 local argument type=int scope=S3 at evidence/showcase/source.cm:14:9
+  #10 local sum type=int scope=S3 at evidence/showcase/source.cm:17:9
+  #11 local i type=int scope=S4 at evidence/showcase/source.cm:18:14
+  #12 local steps type=int scope=S3 at evidence/showcase/source.cm:24:9
+  #13 local sum type=int scope=S7 at evidence/showcase/source.cm:28:15
+  #14 local touched type=int scope=S3 at evidence/showcase/source.cm:31:9
+References
+  variable n scope=S1 at evidence/showcase/source.cm:2:9 -> #2
+  variable n scope=S1 at evidence/showcase/source.cm:3:12 -> #2
+  call fact scope=S1 at evidence/showcase/source.cm:3:16 -> #1
+  variable n scope=S1 at evidence/showcase/source.cm:3:21 -> #2
+  variable a scope=S2 at evidence/showcase/source.cm:7:12 -> #4
+  variable b scope=S2 at evidence/showcase/source.cm:7:21 -> #5
+  variable x scope=S3 at evidence/showcase/source.cm:12:19 -> #7
+  variable x scope=S3 at evidence/showcase/source.cm:12:24 -> #7
+  variable x scope=S3 at evidence/showcase/source.cm:13:5 -> #7
+  call combine scope=S3 at evidence/showcase/source.cm:14:20 -> #3
+  variable x scope=S3 at evidence/showcase/source.cm:14:28 -> #7
+  variable x scope=S3 at evidence/showcase/source.cm:14:31 -> #7
+  variable operand scope=S3 at evidence/showcase/source.cm:15:9 -> #8
+  variable argument scope=S3 at evidence/showcase/source.cm:15:25 -> #9
+  variable i scope=S4 at evidence/showcase/source.cm:18:21 -> #11
+  variable i scope=S4 at evidence/showcase/source.cm:18:28 -> #11
+  variable i scope=S4 at evidence/showcase/source.cm:18:32 -> #11
+  variable i scope=S5 at evidence/showcase/source.cm:19:13 -> #11
+  variable i scope=S5 at evidence/showcase/source.cm:20:13 -> #11
+  variable sum scope=S5 at evidence/showcase/source.cm:21:9 -> #10
+  variable sum scope=S5 at evidence/showcase/source.cm:21:15 -> #10
+  variable i scope=S5 at evidence/showcase/source.cm:21:21 -> #11
+  variable steps scope=S3 at evidence/showcase/source.cm:25:12 -> #12
+  variable steps scope=S6 at evidence/showcase/source.cm:26:9 -> #12
+  variable steps scope=S6 at evidence/showcase/source.cm:26:17 -> #12
+  variable steps scope=S6 at evidence/showcase/source.cm:27:13 -> #12
+  variable sum scope=S7 at evidence/showcase/source.cm:28:25 -> #13
+  variable sum scope=S7 at evidence/showcase/source.cm:28:31 -> #13
+  variable touched scope=S3 at evidence/showcase/source.cm:32:15 -> #14
+  call fact scope=S3 at evidence/showcase/source.cm:32:25 -> #1
+  variable touched scope=S3 at evidence/showcase/source.cm:33:17 -> #14
+  variable sum scope=S3 at evidence/showcase/source.cm:34:9 -> #10
+  call fact scope=S3 at evidence/showcase/source.cm:34:21 -> #1
+  variable touched scope=S3 at evidence/showcase/source.cm:34:39 -> #14

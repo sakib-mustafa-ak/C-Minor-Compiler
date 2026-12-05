@@ -1,0 +1,22 @@
+Python 3.12.3
+Effective UID: 1000
+llc: Ubuntu LLVM version 18.1.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+as: GNU assembler (GNU Binutils for Ubuntu) 2.42
+readelf: GNU readelf (GNU Binutils for Ubuntu) 2.42
+file: file-5.45
+Language: course C Minor, SRS 1.0
+Target: x86_64-pc-linux-gnu, System V AMD64 ABI, ELF
+Backend: llvm (llc), Ubuntu LLVM version 18.1.3
+Input: one self-contained .cm or .c file; ASCII source; LF or CRLF
+Supported: signed 32-bit int, void functions, decimal literals 0..2147483647,
+  locals and nested scopes, prototypes, direct calls and recursion,
+  assignment, arithmetic, comparisons, short-circuit logic, blocks,
+  if/else, while, for, break, continue and return
+Excluded: preprocessing (disabled), source splicing, nondecimal/quoted literals,
+  other scalar types, arrays, pointers, aggregates, globals, external functions,
+  variadics, casts, bitwise/shift/compound assignment operators and advanced statements
+Limits: 1048576 source bytes, 128 active parser nesting levels,
+  six int parameters per function, 15-second timeout per external tool.
+  No separate token, function-count, local-count or line-length caps within the source limit.
+Optional extensions: none

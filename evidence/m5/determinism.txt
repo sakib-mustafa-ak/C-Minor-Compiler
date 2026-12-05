@@ -1,0 +1,3 @@
+Stable source path: evidence/showcase/source.cm
+Repeated token, AST, symbol, student IR and LLVM dumps compared equal.
+Assembly files compared byte-for-byte: evidence/showcase/output.s and build/m5-showcase-repeat.s.
