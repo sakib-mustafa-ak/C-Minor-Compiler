@@ -11,3 +11,11 @@ node_modules/
 *.tmp
 .vscode/
 .idea/
+
+# Local course specification
+docs/C_Minor_Compiler_SRS_v1_0.pdf
+docs/SRS.txt
+
+# Duplicate local specification files
+/C_Minor_Compiler_SRS_v1_0.pdf
+*:Zone.Identifier
