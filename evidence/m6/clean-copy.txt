@@ -1,0 +1,97 @@
+Fresh source-only export: 44 allowlisted files
+Initial tree has no build directory, caches, Git metadata, evidence or SRS files.
+Effective UID: 1000; HOME is empty; only /usr/bin and /bin on PATH.
+Network probe: socket() denied with EPERM
+GNU Make 4.3
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2020 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Python syntax checked: 15 files
+Language: course C Minor, SRS 1.0
+Target: x86_64-pc-linux-gnu, System V AMD64 ABI, ELF
+Backend: llvm (llc), Ubuntu LLVM version 18.1.3
+Input: one self-contained .cm or .c file; ASCII source; LF or CRLF
+Supported: signed 32-bit int, void functions, decimal literals 0..2147483647,
+  locals and nested scopes, prototypes, direct calls and recursion,
+  assignment, arithmetic, comparisons, short-circuit logic, blocks,
+  if/else, while, for, break, continue and return
+Excluded: preprocessing (disabled), source splicing, nondecimal/quoted literals,
+  other scalar types, arrays, pointers, aggregates, globals, external functions,
+  variadics, casts, bitwise/shift/compound assignment operators and advanced statements
+Limits: 1048576 source bytes, 128 active parser nesting levels,
+  six int parameters per function, 15-second timeout per external tool.
+  No separate token, function-count, local-count or line-length caps within the source limit.
+Optional extensions: none
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+GNU assembler (GNU Binutils for Ubuntu) 2.42
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or later.
+This program has absolutely no warranty.
+This assembler was configured for a target of `x86_64-linux-gnu'.
+python3 -m unittest discover -s tests -v
+test_rejected_sources_through_default_compilation (test_acceptance.AcceptanceTests.test_rejected_sources_through_default_compilation) ... ok
+test_backend_failures_preserve_destination (test_cli_backend.CLIBackendTests.test_backend_failures_preserve_destination) ... ok
+test_command_misuse_and_unusual_filenames (test_cli_backend.CLIBackendTests.test_command_misuse_and_unusual_filenames) ... ok
+test_failed_backend_ir_publication_preserves_previous_file (test_cli_backend.CLIBackendTests.test_failed_backend_ir_publication_preserves_previous_file) ... ok
+test_missing_and_unwritable_output_directories (test_cli_backend.CLIBackendTests.test_missing_and_unwritable_output_directories) ... ok
+test_nonbackend_actions_when_llc_is_missing (test_cli_backend.CLIBackendTests.test_nonbackend_actions_when_llc_is_missing) ... ok
+test_nonregular_source_is_rejected_without_blocking (test_cli_backend.CLIBackendTests.test_nonregular_source_is_rejected_without_blocking) ... ok
+test_public_cli_actions_and_determinism (test_cli_backend.CLIBackendTests.test_public_cli_actions_and_determinism) ... ok
+test_source_file_errors_and_publishing_failure_preserve_destination (test_cli_backend.CLIBackendTests.test_source_file_errors_and_publishing_failure_preserve_destination) ... ok
+test_source_size_limit (test_cli_backend.CLIBackendTests.test_source_size_limit) ... ok
+test_controlled_depth_and_iterative_dump (test_frontend.FrontendTests.test_controlled_depth_and_iterative_dump) ... ok
+test_dangling_else_and_loop_jumps (test_frontend.FrontendTests.test_dangling_else_and_loop_jumps) ... ok
+test_directives_and_splices (test_frontend.FrontendTests.test_directives_and_splices) ... ok
+test_dumps_and_ast_spans (test_frontend.FrontendTests.test_dumps_and_ast_spans) ... ok
+test_for_alternatives (test_frontend.FrontendTests.test_for_alternatives) ... ok
+test_frontend_capacity_minima (test_frontend.FrontendTests.test_frontend_capacity_minima) ... ok
+test_functions_parameters_blocks_and_calls (test_frontend.FrontendTests.test_functions_parameters_blocks_and_calls) ... ok
+test_left_associativity (test_frontend.FrontendTests.test_left_associativity) ... ok
+test_line_endings_comment_boundaries_and_spans (test_frontend.FrontendTests.test_line_endings_comment_boundaries_and_spans) ... ok
+test_literals (test_frontend.FrontendTests.test_literals) ... ok
+test_other_lexical_failures (test_frontend.FrontendTests.test_other_lexical_failures) ... ok
+test_precedence_and_assignment (test_frontend.FrontendTests.test_precedence_and_assignment) ... ok
+test_punctuators (test_frontend.FrontendTests.test_punctuators) ... ok
+test_recovery_is_bounded_and_never_returns_ast (test_frontend.FrontendTests.test_recovery_is_bounded_and_never_returns_ast) ... ok
+test_reserved_keywords (test_frontend.FrontendTests.test_reserved_keywords) ... ok
+test_syntax_errors (test_frontend.FrontendTests.test_syntax_errors) ... ok
+test_behavior_cases (test_ir.IRTests.test_behavior_cases) ... ok
+test_cli_dump_invalid_inputs_and_no_backend (test_ir.IRTests.test_cli_dump_invalid_inputs_and_no_backend) ... ok
+test_loop_targets (test_ir.IRTests.test_loop_targets) ... ok
+test_operand_capture_and_call_structure (test_ir.IRTests.test_operand_capture_and_call_structure) ... ok
+test_short_circuit_and_void_structure (test_ir.IRTests.test_short_circuit_and_void_structure) ... ok
+test_storage_matches_semantics (test_ir.IRTests.test_storage_matches_semantics) ... ok
+test_validator_rejections (test_ir.IRTests.test_validator_rejections) ... ok
+test_targeted_source_cases (test_m2_audit.M2AuditTests.test_targeted_source_cases) ... ok
+test_native_cases (test_native.NativeTests.test_native_cases) ... ok
+test_cli_semantic_actions_without_llvm_or_assembly (test_semantics.SemanticTests.test_cli_semantic_actions_without_llvm_or_assembly) ... ok
+test_group_assignment_annotations (test_semantics.SemanticTests.test_group_assignment_annotations) ... ok
+test_nested_jump_targets (test_semantics.SemanticTests.test_nested_jump_targets) ... ok
+test_related_declaration (test_semantics.SemanticTests.test_related_declaration) ... ok
+test_semantic_cases (test_semantics.SemanticTests.test_semantic_cases) ... ok
+test_shadowing_identities_references_and_determinism (test_semantics.SemanticTests.test_shadowing_identities_references_and_determinism) ... ok
+test_void_annotation_and_callee_binding (test_semantics.SemanticTests.test_void_annotation_and_callee_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 15.629s
+
+OK
+python3 -m tests.robustness > build/robustness.json
+Robustness: 163/163 passed, 0 timeouts, 0 crashes
+python3 -m tests.capture_native
+$ ./cminorcc evidence/showcase/source.cm -o evidence/showcase/output.s
+Expected exit: 0; observed exit: 0
+$ gcc -c evidence/showcase/output.s -o evidence/showcase/output.o
+Expected exit: 0; observed exit: 0
+$ gcc -no-pie evidence/showcase/output.o -o evidence/showcase/executable
+Expected exit: 0; observed exit: 0
+$ ./evidence/showcase/executable
+Expected exit: 0; observed exit: 0
+Clean-copy make verify completed with exit 0 under the inherited seccomp network filter.

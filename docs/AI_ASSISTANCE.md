@@ -1,0 +1,5 @@
+# AI assistance and ownership disclosure
+
+Codex assisted with interpreting the local SRS, planning, drafting the lexer, parser, semantic analyzer, independent IR, validator, LLVM emitter and driver, creating tests, running tools, generating evidence and writing and reviewing documentation. M6 assistance included adversarial auditing, two corrective changes with regressions, clean-copy and network-isolation verification, and release staging. Tests and artifacts are actual runs recorded by the scripts. The course Appendix B examples are attributed to the specification.
+
+The student provided project direction and technical approvals through M5 based on reported evidence. Those approvals establish permission to proceed between milestones. Independent source inspection, student review of native expectations, personal implementation as required by the course, and the compulsory ownership walkthrough still need genuine evidence. The institution's final determination remains with the course staff. The repository makes no independent student authorship claim for AI-assisted code.

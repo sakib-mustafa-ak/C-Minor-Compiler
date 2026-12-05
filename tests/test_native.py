@@ -89,6 +89,36 @@ int main(void) {
     return 0;
 }
 """
+    for arity in range(7):
+        params = ", ".join(f"int a{i}" for i in range(arity)) or "void"
+        args = ", ".join(str(i + 1) for i in range(arity))
+        expression = " + ".join(f"a{i} * {i + 1}" for i in range(arity)) or "0"
+        expected = sum(i * i for i in range(1, arity + 1))
+        yield f"native ABI arity {arity}", (
+            f"int weight({params}) {{ return {expression}; }}\n"
+            f"int main(void) {{ return weight({args}) != {expected}; }}\n"
+        )
+    yield "CRLF, maximum literal and derived INT_MIN", (
+        "int main(void) {\r\n"
+        "  int max = 2147483647;\r\n"
+        "  int min = -max - 1;\r\n"
+        "  return min + max != -1;\r\n"
+        "}\r\n"
+    )
+    main = "int main(void){return 0;}\n"
+    for length in (32768, 1048576):
+        yield f"source size {length} bytes", main + "//" + " " * (length - len(main) - 3) + "\n"
+    yield "4000 or more tokens alone", "int main(void){" + ";\n" * 4000 + "return 0;}"
+    yield "16 nested blocks alone", "int main(void){" + "{" * 15 + ";" + "}" * 15 + "return 0;}"
+    for depth in (16, 126):
+        yield f"{depth} nested parenthesized expressions alone", (
+            "int main(void){return " + "(" * depth + "0" + ")" * depth + ";}"
+        )
+    yield "32 definitions alone", "".join(f"void leaf{i}(void){{}}\n" for i in range(31)) + main
+    yield "64 locals alone", (
+        "int main(void){\n" + "".join(f"int local{i}=0;\n" for i in range(64)) + "return local63;}"
+    )
+    yield "2048-character line alone", "//" + " " * 2046 + "\n" + main
 
 
 def run_native():

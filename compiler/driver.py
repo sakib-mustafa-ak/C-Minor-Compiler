@@ -1,8 +1,11 @@
 """Command-line entry point for the C Minor compiler."""
 
 import argparse
+import errno
+import os
 from os.path import realpath
 from pathlib import Path
+import stat
 import sys
 
 from .ast_nodes import dump_ast
@@ -73,7 +76,11 @@ def capabilities() -> str:
 
 
 def execute(action: str, source_path: Path, display_path: str, destination: Path | None) -> int:
-    with source_path.open("rb") as stream:
+    # Nonblocking open lets us diagnose FIFOs without waiting for a writer.
+    descriptor = os.open(source_path, os.O_RDONLY | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise OSError(errno.EINVAL, "source must be a regular file", display_path)
         data = stream.read(MAX_SOURCE_BYTES + 1)
     if len(data) > MAX_SOURCE_BYTES:
         print(f"{display_path}:1:1: error [LIMIT_ERROR]: source exceeds {MAX_SOURCE_BYTES} bytes", file=sys.stderr)

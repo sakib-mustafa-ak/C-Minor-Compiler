@@ -12,6 +12,7 @@ from .llvm_backend import TARGET
 TOOL_TIMEOUT = 15
 LLC_FLAGS = ("-O0", f"-mtriple={TARGET}", "-filetype=asm")
 MAIN_LABEL = re.compile(rb"(?m)^main:[ \t]*(?:#.*)?$")
+MAIN_EXPORT = re.compile(rb"(?m)^[ \t]*\.globl[ \t]+main(?:[ \t]*(?:#.*)?)$")
 
 
 class BackendError(Exception):
@@ -68,12 +69,13 @@ def emit_assembly(backend_ir: str, destination: Path) -> None:
         result = run_tool(command)
         try:
             regular = stat.S_ISREG(assembly.lstat().st_mode)
-            valid_main = regular and MAIN_LABEL.search(assembly.read_bytes()) is not None
+            contents = assembly.read_bytes() if regular else b""
+            valid_main = MAIN_LABEL.search(contents) and MAIN_EXPORT.search(contents)
         except OSError as error:
             raise BackendError(command, f"cannot read generated assembly: {error.strerror}",
                                result.returncode, result.stderr) from error
         if not valid_main:
-            raise BackendError(command, "invalid assembly output: expected a regular file defining main",
+            raise BackendError(command, "invalid assembly output: expected a regular file exporting main",
                                result.returncode, result.stderr)
         # Assemble a disposable object to reject malformed assembly before publication.
         run_tool(["as", "--64", str(assembly), "-o", str(temporary / "verify.o")])

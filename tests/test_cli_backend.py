@@ -94,7 +94,8 @@ class CLIBackendTests(unittest.TestCase):
             ("printf 'backend sentinel\\n' >&2\nexit 7\n", ("exit 7", "backend sentinel")),
             ("exit 0\n", ("exit 0", "cannot read generated assembly")),
             ('printf "junk\\n" > "$6"\n', ("exit 0", "invalid assembly output")),
-            ('printf "main:\\n.invalid_directive\\n" > "$6"\n', ("as --64", "exit 1", "invalid_directive")),
+            ('printf "main:\\nret\\n" > "$6"\n', ("exit 0", "exporting main")),
+            ('printf ".globl main\\nmain:\\n.invalid_directive\\n" > "$6"\n', ("as --64", "exit 1", "invalid_directive")),
             ('printf "not valid LLVM\\n" > "$4"\nexec "$REAL_LLC" "$@"\n',
              ("llc -O0", "exit 1", "expected top-level entity")),
         ):
@@ -178,6 +179,15 @@ class CLIBackendTests(unittest.TestCase):
         result = self.invoke("--check", "large.cm")
         self.assertEqual((result.returncode, result.stdout), (1, ""))
         self.assertIn("large.cm:1:1: error [LIMIT_ERROR]", result.stderr)
+
+    def test_nonregular_source_is_rejected_without_blocking(self):
+        os.mkfifo(self.work / "pipe.cm")
+        (self.work / "pipe.s").write_bytes(SENTINEL)
+        result = self.invoke("pipe.cm")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertIn("pipe.cm: error [IO_ERROR]: source must be a regular file", result.stderr)
+        self.assertEqual((self.work / "pipe.s").read_bytes(), SENTINEL)
+        self.no_temps()
 
     def test_failed_backend_ir_publication_preserves_previous_file(self):
         out = self.work / "out.ll"
