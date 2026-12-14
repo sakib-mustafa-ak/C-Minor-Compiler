@@ -1,0 +1,23 @@
+# Implementation Comparison — Python Reference vs. C17 Implementation
+
+This document tracks architectural and behavioral parity between the preserved Python v1.0 reference implementation (`Python/`) and the new C17 implementation (`C/`).
+
+> **Honesty Note:** All historical v1.0 verification counts (42 regression methods, 118 functional acceptance cases, 163 robustness cases, 6 Studio tests) belong exclusively to `Python/`. The `C/` implementation is at Phase C0 (skeleton only) and has no compiled compiler stages yet.
+
+## High-Level Pipeline Comparison
+
+| Stage | Python Reference (`Python/`) | C17 Implementation (`C/`) | Status |
+|---|---|---|---|
+| Source & Diagnostics | `Python/compiler/diagnostics.py` | Planned (`C/include/diagnostics.h`, `C/src/diagnostics.c`) | C17 NOT_STARTED |
+| Lexer & Tokens | `Python/compiler/lexer.py`, `tokens.py` | Planned (`C/src/lexer.c`, `C/src/tokens.c`) | C17 NOT_STARTED |
+| Parser & AST | `Python/compiler/parser.py`, `ast_nodes.py` | Planned (`C/src/parser.c`, `C/src/ast.c`) | C17 NOT_STARTED |
+| Semantics & Symbols | `Python/compiler/semantics.py`, `symbols.py` | Planned (`C/src/semantics.c`, `C/src/symbols.c`) | C17 NOT_STARTED |
+| Independent IR & Validator | `Python/compiler/ir.py`, `ir_generator.py`, `ir_validator.py` | Planned (`C/src/ir.c`, `C/src/ir_generator.c`, `C/src/ir_validator.c`) | C17 NOT_STARTED |
+| LLVM Backend | `Python/compiler/llvm_backend.py` | Planned (`C/src/llvm_backend.c`) | C17 NOT_STARTED |
+| CLI Driver & Toolchain | `Python/compiler/driver.py`, `toolchain.py`, `Python/cminorcc` | Planned (`C/src/main.c`, `C/src/driver.c`, `C/src/toolchain.c` -> `C/build/cminorcc`) | C17 NOT_STARTED |
+| Optional Studio | `Python/studio/` | Planned (`C/` Studio integration in Phase C9) | C17 NOT_STARTED |
+
+## Key Engineering Differences (Planned)
+- **Memory & Ownership:** Python relies on garbage collection and frozen dataclasses; C17 will use explicit arena/owner-scoped allocations verified with AddressSanitizer and UndefinedBehaviorSanitizer (`-fsanitize=address,undefined`).
+- **Process Execution:** Python uses `subprocess.run(argv, ...)`; C17 will use `fork`/`execvp` (or `posix_spawnp`) with explicit argument arrays, pipe capture, and timeouts — never `system()` or shell interpolation.
+- **No Python Delegation:** `C/build/cminorcc` will be a standalone native ELF executable with zero runtime dependency on Python.
