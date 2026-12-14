@@ -1,30 +1,56 @@
-PYTHON := python3
-export PYTHONDONTWRITEBYTECODE := 1
+.PHONY: build test verify demo \
+	python-build python-test python-robustness python-demo python-verify python-studio python-stage \
+	c-build c-test c-acceptance c-robustness c-sanitize c-demo c-verify c-studio
 
-.PHONY: build test robustness demo verify stage
-build:
-	@test -x ./cminorcc
-	@$(PYTHON) -c 'from pathlib import Path; files = sorted(Path("compiler").glob("*.py")) + [Path("cminorcc")]; [compile(p.read_bytes(), str(p), "exec") for p in files]; print(f"Python syntax checked: {len(files)} files")'
-	@./cminorcc --capabilities
-	@gcc --version
-	@as --version
+.DEFAULT_GOAL := build
 
-test:
-	$(PYTHON) -m unittest discover -s tests -v
+build test verify demo:
+	@echo "error: default '$@' target is disabled during C17 migration (Phase C0)." >&2
+	@echo "C/ will become the default implementation once C17 migration and verification are complete." >&2
+	@echo "Run 'make python-verify' for the preserved Python v1.0 behavioral reference." >&2
+	@exit 1
 
-robustness:
-	@mkdir -p build
-	$(PYTHON) -m tests.robustness > build/robustness.json
+python-build:
+	$(MAKE) -C Python build
 
-demo:
-	$(PYTHON) -m tests.capture_native
-	@cat evidence/showcase/execution-result.txt
+python-test:
+	$(MAKE) -C Python test
 
-verify: build test robustness demo
+python-robustness:
+	$(MAKE) -C Python robustness
 
-stage:
-	$(PYTHON) scripts/stage_release.py build/submission
+python-demo:
+	$(MAKE) -C Python demo
 
-.PHONY: studio
-studio:
-	$(PYTHON) -m studio.server
+python-verify:
+	$(MAKE) -C Python verify
+
+python-studio:
+	$(MAKE) -C Python studio
+
+python-stage:
+	$(MAKE) -C Python stage
+
+c-build:
+	$(MAKE) -C C build
+
+c-test:
+	$(MAKE) -C C test
+
+c-acceptance:
+	$(MAKE) -C C acceptance
+
+c-robustness:
+	$(MAKE) -C C robustness
+
+c-sanitize:
+	$(MAKE) -C C sanitize
+
+c-demo:
+	$(MAKE) -C C demo
+
+c-verify:
+	$(MAKE) -C C verify
+
+c-studio:
+	$(MAKE) -C C studio

@@ -6,15 +6,27 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 build/
+Python/build/
+C/build/
 dist/
 node_modules/
 *.tmp
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+.DS_Store
 .vscode/
 .idea/
 
 # Local course specification
 docs/C_Minor_Compiler_SRS_v1_0.pdf
 docs/SRS.txt
+Python/docs/C_Minor_Compiler_SRS_v1_0.pdf
+Python/docs/SRS.txt
+C/docs/C_Minor_Compiler_SRS_v1_0.pdf
+C/docs/SRS.txt
 
 # Duplicate local specification files
 /C_Minor_Compiler_SRS_v1_0.pdf
