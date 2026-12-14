@@ -1,4 +1,4 @@
-.PHONY: build test test-foundation sanitize acceptance robustness demo verify studio clean
+.PHONY: build test test-foundation test-lexer test-backend sanitize acceptance robustness demo verify studio clean
 
 .DEFAULT_GOAL := build
 
@@ -28,33 +28,59 @@ BIN_DIR := $(BUILD_DIR)/bin
 
 FOUNDATION_SRCS := src/arena.c src/strbuf.c src/diagnostics.c src/source.c
 FOUNDATION_OBJS := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(FOUNDATION_SRCS))
-FOUNDATION_TEST_OBJ := $(OBJ_DIR)/test_foundation.o
+LEXER_OBJS := $(FOUNDATION_OBJS) $(OBJ_DIR)/tokens.o $(OBJ_DIR)/lexer.o
+BACKEND_OBJS := $(OBJ_DIR)/arena.o $(OBJ_DIR)/strbuf.o $(OBJ_DIR)/diagnostics.o $(OBJ_DIR)/llvm_backend.o
+
 FOUNDATION_BIN := $(BIN_DIR)/test_foundation
+LEXER_BIN := $(BIN_DIR)/test_lexer
+BACKEND_BIN := $(BIN_DIR)/test_backend
 
 $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(FOUNDATION_TEST_OBJ): tests/foundation/test_foundation.c
+$(OBJ_DIR)/test_foundation.o: tests/foundation/test_foundation.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(FOUNDATION_BIN): $(FOUNDATION_OBJS) $(FOUNDATION_TEST_OBJ)
+$(OBJ_DIR)/test_lexer.o: tests/lexer/test_lexer.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/test_backend.o: tests/backend/test_backend.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(FOUNDATION_BIN): $(FOUNDATION_OBJS) $(OBJ_DIR)/test_foundation.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+$(LEXER_BIN): $(LEXER_OBJS) $(OBJ_DIR)/test_lexer.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+$(BACKEND_BIN): $(BACKEND_OBJS) $(OBJ_DIR)/test_backend.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
 test-foundation: $(FOUNDATION_BIN)
 	$(FOUNDATION_BIN)
 
-test: test-foundation
+test-lexer: $(LEXER_BIN)
+	$(LEXER_BIN)
+
+test-backend: $(BACKEND_BIN)
+	$(BACKEND_BIN)
+
+test: test-foundation test-lexer test-backend
 
 sanitize:
-	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test-foundation
+	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test
 
 build acceptance robustness demo verify studio:
-	@echo "error: C/$@ is not yet implemented (Phase C1 foundation only; full compiler stages not yet built)." >&2
-	@echo "Run 'make -C C test' or 'make -C C sanitize' for Phase C1 foundation verification." >&2
-	@exit 1
+	@echo "error: C/$@ is not yet implemented (Phase C2/C6 unit stages only; full compiler not yet built)." >&2
+	@echo "Run 'make -C C test' or 'make -C C sanitize' for implemented stage tests." >&2
+	exit 1
 
 clean:
 	rm -rf build
