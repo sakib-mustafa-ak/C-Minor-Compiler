@@ -1,4 +1,4 @@
-﻿#include "tokens.h"
+#include "tokens.h"
 #include "lexer.h"
 
 #include <stdlib.h>

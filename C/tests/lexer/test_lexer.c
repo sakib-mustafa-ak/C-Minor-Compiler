@@ -1,4 +1,4 @@
-﻿#include "common.h"
+#include "common.h"
 #include "diagnostics.h"
 #include "lexer.h"
 #include "source.h"
