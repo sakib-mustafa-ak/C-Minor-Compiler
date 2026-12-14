@@ -8,7 +8,7 @@ This document tracks architectural and behavioral parity between the preserved P
 
 | Stage | Python Reference (`Python/`) | C17 Implementation (`C/`) | Status |
 |---|---|---|---|
-| Source & Diagnostics | `Python/compiler/diagnostics.py` | Planned (`C/include/diagnostics.h`, `C/src/diagnostics.c`) | C17 NOT_STARTED |
+| Source & Diagnostics | `Python/compiler/diagnostics.py` | `C/include/{common,arena,strbuf,source,diagnostics}.h`, `C/src/{arena,strbuf,source,diagnostics}.c` | C17 C1 PASS (`488af5e`) |
 | Lexer & Tokens | `Python/compiler/lexer.py`, `tokens.py` | Planned (`C/src/lexer.c`, `C/src/tokens.c`) | C17 NOT_STARTED |
 | Parser & AST | `Python/compiler/parser.py`, `ast_nodes.py` | Planned (`C/src/parser.c`, `C/src/ast.c`) | C17 NOT_STARTED |
 | Semantics & Symbols | `Python/compiler/semantics.py`, `symbols.py` | Planned (`C/src/semantics.c`, `C/src/symbols.c`) | C17 NOT_STARTED |
