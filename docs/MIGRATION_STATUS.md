@@ -23,8 +23,8 @@
 | C1 | Architecture & interface contracts | **COMPLETE** | `agent/c-foundation` -> `migration/c17-compiler` | **PASS** (`488af5e`) | 17 frozen headers, foundation modules, ASan+UBSan+LSan passed, 98-row C traceability ledger |
 | C2 | Lexical analysis | **COMPLETE** | `agent/c-lexer` -> `migration/c17-compiler` | **PASS** (`7d28a46`) | Sakib-assigned; 100% differential parity vs Python, ASan+UBSan+LSan passed |
 | C3 | Parser & AST | **COMPLETE** | `agent/c-parser` -> `migration/c17-compiler` | **PASS** (`ef565a6`) | Sakib-assigned; 20/20 + 21/21 differential AST parity, ASan+UBSan+LSan passed |
-| C4 | Semantic analysis & symbols | **IN_PROGRESS** | `agent/c-semantics` | — | Wave 4 (Sakib-assigned) + Frontend Gate |
-| C5 | Independent IR & validator | NOT_STARTED | `agent/c-ir` | — | Depends on C1, C4 |
+| C4 | Semantic analysis & symbols | **COMPLETE** | `agent/c-semantics` -> `migration/c17-compiler` | **PASS** (`2cfac5e`) | Sakib-assigned; 32 KiB Frontend Gate & 22+36 differential checks passed |
+| C5 | Independent IR & validator | **IN_PROGRESS** | `agent/c-ir` | — | Wave 5 (Bijoy-assigned, attribution PENDING) |
 | C6 | LLVM backend | **COMPLETE** | `agent/c-backend` -> `migration/c17-compiler` | **PASS** (`1736336`) | Bijoy-assigned (Git attribution PENDING); native `llc`+`gcc` ELF execution & ASan passed |
 | C7 | Driver & native toolchain | NOT_STARTED | `agent/c-driver` | — | Depends on C2–C6 |
 | C8 | Integration & full verification | NOT_STARTED | `migration/c17-compiler` | — | Depends on C7 |

@@ -1,4 +1,4 @@
-.PHONY: build test test-foundation test-lexer test-parser test-backend sanitize acceptance robustness demo verify studio clean
+.PHONY: build test test-foundation test-lexer test-parser test-semantics test-backend sanitize acceptance robustness demo verify studio clean
 
 .DEFAULT_GOAL := build
 
@@ -30,11 +30,13 @@ FOUNDATION_SRCS := src/arena.c src/strbuf.c src/diagnostics.c src/source.c
 FOUNDATION_OBJS := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(FOUNDATION_SRCS))
 LEXER_OBJS := $(FOUNDATION_OBJS) $(OBJ_DIR)/tokens.o $(OBJ_DIR)/lexer.o
 PARSER_OBJS := $(LEXER_OBJS) $(OBJ_DIR)/ast.o $(OBJ_DIR)/parser.o
+SEMANTICS_OBJS := $(PARSER_OBJS) $(OBJ_DIR)/symbols.o $(OBJ_DIR)/semantics.o
 BACKEND_OBJS := $(OBJ_DIR)/arena.o $(OBJ_DIR)/strbuf.o $(OBJ_DIR)/diagnostics.o $(OBJ_DIR)/llvm_backend.o
 
 FOUNDATION_BIN := $(BIN_DIR)/test_foundation
 LEXER_BIN := $(BIN_DIR)/test_lexer
 PARSER_BIN := $(BIN_DIR)/test_parser
+SEMANTICS_BIN := $(BIN_DIR)/test_semantics
 BACKEND_BIN := $(BIN_DIR)/test_backend
 
 $(OBJ_DIR)/%.o: src/%.c
@@ -50,6 +52,10 @@ $(OBJ_DIR)/test_lexer.o: tests/lexer/test_lexer.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/test_parser.o: tests/parser/test_parser.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/test_semantics.o: tests/semantics/test_semantics.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -69,6 +75,10 @@ $(PARSER_BIN): $(PARSER_OBJS) $(OBJ_DIR)/test_parser.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
+$(SEMANTICS_BIN): $(SEMANTICS_OBJS) $(OBJ_DIR)/test_semantics.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
 $(BACKEND_BIN): $(BACKEND_OBJS) $(OBJ_DIR)/test_backend.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
@@ -82,10 +92,13 @@ test-lexer: $(LEXER_BIN)
 test-parser: $(PARSER_BIN)
 	$(PARSER_BIN)
 
+test-semantics: $(SEMANTICS_BIN)
+	$(SEMANTICS_BIN)
+
 test-backend: $(BACKEND_BIN)
 	$(BACKEND_BIN)
 
-test: test-foundation test-lexer test-parser test-backend
+test: test-foundation test-lexer test-parser test-semantics test-backend
 
 sanitize:
 	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test

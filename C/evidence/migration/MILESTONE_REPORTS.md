@@ -39,3 +39,11 @@
 - **Verification:** `make -C C test-parser` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 20/20 LF+CRLF example files + 21/21 synthetic edge cases matched `Python/cminorcc --dump-ast` byte-for-byte.
 - **Sanitizer results:** 0 errors, 0 leaks.
 - **Verdict:** **PASS**
+
+## Phase C4 — C17 Semantic Analysis, Symbol Tables & Frontend Gate (Sakib Mustafa)
+- **Agents:** `@semantics` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Carbon (High))
+- **Branch / Commit:** `agent/c-semantics` -> `migration/c17-compiler` (`2cfac5e`)
+- **Files:** `C/src/symbols.c`, `C/src/semantics.c`, `C/tests/semantics/test_semantics.c`
+- **Verification:** `make -C C test-semantics` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 22/22 example + 36/36 synthetic differential checks vs `Python/cminorcc --dump-symbols` (byte-for-byte identical), combined >= 32 KiB / >= 4000-token / 16-block / 16-expr / 32-fn / 6-param / 64-local / >= 2048-col Frontend Integration Gate passed.
+- **Sanitizer results:** 0 errors, 0 leaks.
+- **Verdict:** **PASS**
