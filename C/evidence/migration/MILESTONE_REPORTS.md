@@ -15,3 +15,19 @@
 - **Sanitizer results:** 0 errors, 0 leaks.
 - **Defects discovered/fixed:** None.
 - **Verdict:** **PASS**
+
+## Phase C2 — C17 Lexical Analysis (Sakib Mustafa)
+- **Agents:** `@lexer` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Carbon (High))
+- **Branch / Commit:** `agent/c-lexer` -> `migration/c17-compiler` (`7d28a46`)
+- **Files:** `C/src/tokens.c`, `C/src/lexer.c`, `C/tests/lexer/test_lexer.c`
+- **Verification:** `make -C C test-lexer` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 20/20 LF+CRLF differential token dumps + 33/33 edge-case differential checks vs `Python/cminorcc --dump-tokens`.
+- **Sanitizer results:** 0 errors, 0 leaks.
+- **Verdict:** **PASS**
+
+## Phase C6 — C17 LLVM Backend Lowering (Shahedul Islam Bijoy — Attribution PENDING)
+- **Agents:** `@backend` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Carbon (High))
+- **Branch / Commit:** `agent/c-backend` -> `migration/c17-compiler` (`1736336`)
+- **Files:** `C/src/llvm_backend.c`, `C/tests/backend/test_backend.c`
+- **Verification:** `make -C C test-backend` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), end-to-end `llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm` + `gcc -c` + `gcc -no-pie` native ELF execution (arithmetic, negative `sdiv`/`srem`, signed comparisons, recursion, mutual recursion, 6-param ABI, void, loops, short-circuit merge slots), byte-for-byte differential match vs `Python/compiler/llvm_backend.py`.
+- **Sanitizer results:** 0 errors, 0 leaks.
+- **Verdict:** **PASS**
