@@ -1,4 +1,4 @@
-.PHONY: build test test-foundation test-lexer test-backend sanitize acceptance robustness demo verify studio clean
+.PHONY: build test test-foundation test-lexer test-parser test-backend sanitize acceptance robustness demo verify studio clean
 
 .DEFAULT_GOAL := build
 
@@ -29,10 +29,12 @@ BIN_DIR := $(BUILD_DIR)/bin
 FOUNDATION_SRCS := src/arena.c src/strbuf.c src/diagnostics.c src/source.c
 FOUNDATION_OBJS := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(FOUNDATION_SRCS))
 LEXER_OBJS := $(FOUNDATION_OBJS) $(OBJ_DIR)/tokens.o $(OBJ_DIR)/lexer.o
+PARSER_OBJS := $(LEXER_OBJS) $(OBJ_DIR)/ast.o $(OBJ_DIR)/parser.o
 BACKEND_OBJS := $(OBJ_DIR)/arena.o $(OBJ_DIR)/strbuf.o $(OBJ_DIR)/diagnostics.o $(OBJ_DIR)/llvm_backend.o
 
 FOUNDATION_BIN := $(BIN_DIR)/test_foundation
 LEXER_BIN := $(BIN_DIR)/test_lexer
+PARSER_BIN := $(BIN_DIR)/test_parser
 BACKEND_BIN := $(BIN_DIR)/test_backend
 
 $(OBJ_DIR)/%.o: src/%.c
@@ -44,6 +46,10 @@ $(OBJ_DIR)/test_foundation.o: tests/foundation/test_foundation.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/test_lexer.o: tests/lexer/test_lexer.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/test_parser.o: tests/parser/test_parser.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -59,6 +65,10 @@ $(LEXER_BIN): $(LEXER_OBJS) $(OBJ_DIR)/test_lexer.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
+$(PARSER_BIN): $(PARSER_OBJS) $(OBJ_DIR)/test_parser.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
 $(BACKEND_BIN): $(BACKEND_OBJS) $(OBJ_DIR)/test_backend.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
@@ -69,10 +79,13 @@ test-foundation: $(FOUNDATION_BIN)
 test-lexer: $(LEXER_BIN)
 	$(LEXER_BIN)
 
+test-parser: $(PARSER_BIN)
+	$(PARSER_BIN)
+
 test-backend: $(BACKEND_BIN)
 	$(BACKEND_BIN)
 
-test: test-foundation test-lexer test-backend
+test: test-foundation test-lexer test-parser test-backend
 
 sanitize:
 	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test

@@ -1,15 +1,28 @@
 # Contributions and Academic Attribution Ledger
 
-## Team Members
-1. **Sakib Mustafa** (`sakib-mustafa-ak`, https://github.com/sakib-mustafa-ak)
-   - **Verified Local Git Identity:** `Sakib Mustafa <sakib.mustafa.co@gmail.com>`
-   - **Assigned Technical Responsibility:** Compiler frontend, architecture, foundation, and Studio (Phases C1, C2, C3, C4, C9, plus frontend/Studio portions of C8 and C10).
-2. **Shahedul Islam Bijoy** (`platinum-diode`, GitHub display name: `Bij`, https://github.com/platinum-diode)
-   - **Git Identity Status:** **PENDING** — No verified email address, GitHub numeric user ID, or local authorization is present in the local Git configuration. Per academic integrity rules, his identity is NOT guessed or impersonated.
-   - **Assigned Technical Responsibility:** Independent IR, IR validation, LLVM backend, compiler driver, native toolchain integration, and backend robustness/memory-safety review (Phases C5, C6, C7, plus backend/driver portions of C8 and C10).
+## Team Members & Supplied GitHub Identities
+1. **Sakib Mustafa** (`sakib-mustafa-ak`)
+   - **Supplied Git Author Identity:** `Sakib Mustafa <147903390+sakib-mustafa-ak@users.noreply.github.com>` (earlier local WSL commits `9f5f1b3`..`ef565a6` used local WSL config `Sakib Mustafa <sakib.mustafa.co@gmail.com>`; commits from C3 integration onward use the supplied noreply identity via per-command `-c` flags).
+   - **Assigned Technical Responsibility:**
+     - C1 — Architecture and foundation
+     - C2 — Lexical analysis
+     - C3 — Parser and AST
+     - C4 — Semantic analysis and symbol tables
+     - C8 — Frontend acceptance and memory-safety verification
+     - C9 — Studio integration
+     - C10 — Frontend documentation and presentation
+2. **Shahedul Islam Bijoy** (`platinum-diode`, display name: `Bij`)
+   - **Supplied Intended Git Author Identity:** `Shahedul Islam Bijoy <295977058+platinum-diode@users.noreply.github.com>`
+   - **Git Attribution Status:** **PENDING** — Per the Dual GitHub Account Configuration rules, a supplied email establishes the intended Git identity but does NOT establish authorization or personal authorship for agent-generated code. Because Bijoy is not personally authorizing commits in this session, his identity is NOT impersonated; his modules are kept in separate dedicated commits and marked **PENDING** until personally reviewed and authorized.
+   - **Assigned Technical Responsibility:**
+     - C5 — Independent intermediate representation, IR generation and validation
+     - C6 — LLVM lowering
+     - C7 — Compiler driver and native toolchain
+     - C8 — Backend acceptance, robustness and native verification
+     - C10 — Backend documentation and release verification
 
-## Honest Authorship & AI Assistance Disclosure
-- **Git Author vs. Responsibility:** All migration commits on `migration/c17-compiler` so far were authored under `Sakib Mustafa <sakib.mustafa.co@gmail.com>` with AI-agent implementation and verification assistance (Swarm `@coordinator`, `@repository`, `@foundation`, `@lexer`, `@backend` on Gemini 4 Hydrogen, and `@verifier` on Gemini 4 Carbon).
-- **Pending Obligations:** Assignment of technical responsibility does not establish personal student authorship. Personal code walkthroughs, independent student understanding, and Bijoy's verified Git identity/review remain **PENDING** until completed by the students.
+## Shared Responsibilities & AI Assistance Disclosure
+- **Shared:** Integration, final acceptance, documentation, and presentation.
+- **Honest AI Disclosure:** Implementation and verification during the autonomous C17 migration are performed by Swarm AI workers (`@repository`, `@foundation`, `@lexer`, `@parser`, `@semantics`, `@ir`, `@backend`, `@driver`, `@testing`, `@studio`, `@documentation` on Gemini 4 Hydrogen (High); `@verifier` on Gemini 4 Carbon (High); `@coordinator`). Assignment of responsibility does not establish personal student authorship; student walkthroughs and faculty review remain open.
 
-See [docs/TEAM_RESPONSIBILITIES.md](docs/TEAM_RESPONSIBILITIES.md) and [docs/COMMIT_RESPONSIBILITY_MAP.md](docs/COMMIT_RESPONSIBILITY_MAP.md) for the phase-by-phase breakdown.
+See [docs/TEAM_RESPONSIBILITIES.md](docs/TEAM_RESPONSIBILITIES.md) and [docs/COMMIT_RESPONSIBILITY_MAP.md](docs/COMMIT_RESPONSIBILITY_MAP.md).

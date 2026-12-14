@@ -31,3 +31,11 @@
 - **Verification:** `make -C C test-backend` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), end-to-end `llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm` + `gcc -c` + `gcc -no-pie` native ELF execution (arithmetic, negative `sdiv`/`srem`, signed comparisons, recursion, mutual recursion, 6-param ABI, void, loops, short-circuit merge slots), byte-for-byte differential match vs `Python/compiler/llvm_backend.py`.
 - **Sanitizer results:** 0 errors, 0 leaks.
 - **Verdict:** **PASS**
+
+## Phase C3 — C17 Parser & AST (Sakib Mustafa)
+- **Agents:** `@parser` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Carbon (High))
+- **Branch / Commit:** `agent/c-parser` -> `migration/c17-compiler` (`ef565a6`)
+- **Files:** `C/src/ast.c`, `C/src/parser.c`, `C/tests/parser/test_parser.c`
+- **Verification:** `make -C C test-parser` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 20/20 LF+CRLF example files + 21/21 synthetic edge cases matched `Python/cminorcc --dump-ast` byte-for-byte.
+- **Sanitizer results:** 0 errors, 0 leaks.
+- **Verdict:** **PASS**
