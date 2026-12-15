@@ -1,4 +1,4 @@
-.PHONY: build test test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli sanitize acceptance robustness demo verify studio clean
+.PHONY: build test test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli test-stress sanitize acceptance robustness demo verify studio clean
 
 .DEFAULT_GOAL := build
 
@@ -45,6 +45,7 @@ SEMANTICS_BIN := $(BIN_DIR)/test_semantics
 IR_BIN := $(BIN_DIR)/test_ir
 BACKEND_BIN := $(BIN_DIR)/test_backend
 CLI_BIN := $(BIN_DIR)/test_cli
+STRESS_BIN := $(BIN_DIR)/test_stress
 
 $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
@@ -79,6 +80,10 @@ $(OBJ_DIR)/test_backend.o: tests/backend/test_backend.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/test_cli.o: tests/cli/test_cli.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/test_stress.o: tests/stress/test_stress.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -121,6 +126,10 @@ $(CLI_BIN): $(COMPILER_OBJS) $(OBJ_DIR)/test_cli.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
+$(STRESS_BIN): $(COMPILER_OBJS) $(OBJ_DIR)/test_stress.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
 test-foundation: $(FOUNDATION_BIN)
 	$(FOUNDATION_BIN)
 
@@ -142,14 +151,29 @@ test-backend: $(BACKEND_BIN)
 test-cli: $(CMINORCC_BIN) $(CLI_BIN)
 	CMINORCC_BIN=$(CMINORCC_BIN) $(CLI_BIN)
 
+test-stress: $(CMINORCC_BIN) $(STRESS_BIN)
+	CMINORCC_BIN=$(CMINORCC_BIN) $(STRESS_BIN)
+
 test: test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli
 
 sanitize:
-	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test
+	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test test-stress
 
-acceptance robustness demo verify studio:
-	@echo "error: C/$@ is not yet implemented (Phase C7 driver built; Phase C8/C9 pending)." >&2
-	@echo "Run 'make -C C build', 'make -C C test', or 'make -C C sanitize'." >&2
+acceptance: build
+	python3 tests/acceptance/run_acceptance.py --bin ./build/cminorcc --json-out evidence/verification/acceptance.json
+
+robustness: build
+	python3 tests/robustness/run_robustness.py --bin ./build/cminorcc --json-out evidence/verification/robustness.json
+
+demo: build
+	python3 scripts/capture_showcase.py --bin ./build/cminorcc
+	@cat evidence/showcase/execution-result.txt
+
+verify: build test acceptance robustness sanitize demo
+
+studio:
+	@echo "error: C/$@ is not yet implemented (Phase C9 Studio pending)." >&2
+	@echo "Run 'make -C C verify' for all compulsory C17 verification targets." >&2
 	exit 1
 
 clean:

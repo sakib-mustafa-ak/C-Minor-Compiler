@@ -877,8 +877,12 @@ static void test_malformed_ir_rejection(void) {
 static bool find_repo_root(char *out_buf, size_t out_cap) {
     const char *env_root = getenv("CMINOR_REPO_ROOT");
     if (env_root && env_root[0] != '\0') {
-        snprintf(out_buf, out_cap, "%s", env_root);
-        return true;
+        char probe[512];
+        int n = snprintf(probe, sizeof(probe), "%s/Python/cminorcc", env_root);
+        if (n > 0 && (size_t)n < sizeof(probe) && access(probe, F_OK) == 0) {
+            snprintf(out_buf, out_cap, "%s", env_root);
+            return true;
+        }
     }
     const char *candidates[] = {".", "..", "../.."};
     for (size_t i = 0u; i < sizeof(candidates) / sizeof(candidates[0]); i++) {
@@ -892,71 +896,147 @@ static bool find_repo_root(char *out_buf, size_t out_cap) {
     return false;
 }
 
+static bool find_c_root(char *out_buf, size_t out_cap) {
+    const char *candidates[] = {".", ".."};
+    for (size_t i = 0u; i < sizeof(candidates) / sizeof(candidates[0]); i++) {
+        char probe[512];
+        int n = snprintf(probe, sizeof(probe), "%s/examples/arithmetic.cm", candidates[i]);
+        if (n > 0 && (size_t)n < sizeof(probe) && access(probe, F_OK) == 0) {
+            snprintf(out_buf, out_cap, "%s", candidates[i]);
+            return true;
+        }
+    }
+    return false;
+}
+
+static void lower_ir_from_source(const CmSource *src, CmIrModule *out_mod) {
+    CmDiagList diags;
+    CmTokenList tokens;
+    CmAstProgram prog;
+    CmSemanticModel sem;
+
+    cm_diags_init(&diags);
+    assert(cm_lex(src, &tokens, &diags) == CM_OK);
+    assert(cm_parse(&tokens, &prog, &diags) == CM_OK);
+    cm_tokens_destroy(&tokens);
+    assert(cm_analyze(&prog, &sem, &diags) == CM_OK);
+    assert(cm_ir_generate(&sem, out_mod, &diags) == CM_OK);
+    cm_semantics_destroy(&sem);
+    cm_ast_destroy(&prog);
+    assert(cm_ir_validate(out_mod, &diags) == CM_OK);
+    cm_diags_destroy(&diags);
+}
+
 static void test_differential_examples_and_native_exec(void) {
     char root[512];
-    assert(find_repo_root(root, sizeof(root)));
+    if (find_repo_root(root, sizeof(root))) {
+        const char *examples[] = {
+            "Python/examples/arithmetic.cm",
+            "Python/examples/frontend.cm",
+            "Python/examples/shadowing.cm",
+            "Python/examples/showcase.cm",
+            "Python/studio/examples/evaluation-order.cm",
+            "Python/studio/examples/factorial.cm",
+            "Python/studio/examples/loops.cm",
+            "Python/studio/examples/mutual-recursion.cm",
+            "Python/studio/examples/short-circuit.cm"
+        };
 
-    const char *examples[] = {
-        "Python/examples/arithmetic.cm",
-        "Python/examples/frontend.cm",
-        "Python/examples/shadowing.cm",
-        "Python/examples/showcase.cm",
-        "Python/studio/examples/evaluation-order.cm",
-        "Python/studio/examples/factorial.cm",
-        "Python/studio/examples/loops.cm",
-        "Python/studio/examples/mutual-recursion.cm",
-        "Python/studio/examples/short-circuit.cm"
+        char py_driver[600];
+        snprintf(py_driver, sizeof(py_driver), "%s/Python/cminorcc", root);
+
+        for (size_t i = 0u; i < sizeof(examples) / sizeof(examples[0]); i++) {
+            char path[600];
+            snprintf(path, sizeof(path), "%s/%s", root, examples[i]);
+
+            CmDiagList diags;
+            CmSource src;
+            CmIrModule mod;
+            cm_diags_init(&diags);
+            assert(cm_source_load_file(path, &src, &diags) == CM_OK);
+            cm_diags_destroy(&diags);
+            lower_ir_from_source(&src, &mod);
+            cm_source_destroy(&src);
+
+            CmStrBuf c_dump;
+            dump_ir_checked(&mod, &c_dump);
+
+            CmStrBuf py_dump;
+            cm_sb_init(&py_dump);
+            int py_exit = -1;
+            const char *const py_argv[] = {"python3", py_driver, "--dump-ir", path, NULL};
+            assert(run_exec_capture(py_argv, &py_dump, &py_exit) == 0);
+            assert(py_exit == 0);
+
+            if (c_dump.len != py_dump.len ||
+                memcmp(cm_sb_cstr(&c_dump), cm_sb_cstr(&py_dump), c_dump.len) != 0) {
+                fprintf(stderr, "IR dump mismatch on %s\n--- C ---\n%s\n--- Python ---\n%s\n",
+                        examples[i], cm_sb_cstr(&c_dump), cm_sb_cstr(&py_dump));
+                assert(0 && "differential IR dump mismatch");
+            }
+
+            cm_sb_destroy(&c_dump);
+            cm_sb_destroy(&py_dump);
+
+            char case_name[64];
+            snprintf(case_name, sizeof(case_name), "ex_%zu", i);
+            assert(compile_ir_and_exec(&mod, case_name) == 0);
+            cm_ir_destroy(&mod);
+        }
+        return;
+    }
+
+    /* Standalone C-only fallback (e.g., clean_verify.py without Python/) */
+    char c_root[512];
+    assert(find_c_root(c_root, sizeof(c_root)));
+    const char *c_examples[] = {
+        "examples/arithmetic.cm",
+        "examples/frontend.cm",
+        "examples/shadowing.cm",
+        "examples/showcase.cm"
     };
-
-    char py_driver[600];
-    snprintf(py_driver, sizeof(py_driver), "%s/Python/cminorcc", root);
-
-    for (size_t i = 0u; i < sizeof(examples) / sizeof(examples[0]); i++) {
+    for (size_t i = 0u; i < sizeof(c_examples) / sizeof(c_examples[0]); i++) {
         char path[600];
-        snprintf(path, sizeof(path), "%s/%s", root, examples[i]);
+        snprintf(path, sizeof(path), "%s/%s", c_root, c_examples[i]);
 
         CmDiagList diags;
         CmSource src;
-        CmTokenList tokens;
-        CmAstProgram prog;
-        CmSemanticModel sem;
         CmIrModule mod;
-
         cm_diags_init(&diags);
         assert(cm_source_load_file(path, &src, &diags) == CM_OK);
-        assert(cm_lex(&src, &tokens, &diags) == CM_OK);
-        cm_source_destroy(&src);
-        assert(cm_parse(&tokens, &prog, &diags) == CM_OK);
-        cm_tokens_destroy(&tokens);
-        assert(cm_analyze(&prog, &sem, &diags) == CM_OK);
-        assert(cm_ir_generate(&sem, &mod, &diags) == CM_OK);
-        cm_semantics_destroy(&sem);
-        cm_ast_destroy(&prog);
-        assert(cm_ir_validate(&mod, &diags) == CM_OK);
         cm_diags_destroy(&diags);
-
-        CmStrBuf c_dump;
-        dump_ir_checked(&mod, &c_dump);
-
-        CmStrBuf py_dump;
-        cm_sb_init(&py_dump);
-        int py_exit = -1;
-        const char *const py_argv[] = {"python3", py_driver, "--dump-ir", path, NULL};
-        assert(run_exec_capture(py_argv, &py_dump, &py_exit) == 0);
-        assert(py_exit == 0);
-
-        if (c_dump.len != py_dump.len ||
-            memcmp(cm_sb_cstr(&c_dump), cm_sb_cstr(&py_dump), c_dump.len) != 0) {
-            fprintf(stderr, "IR dump mismatch on %s\n--- C ---\n%s\n--- Python ---\n%s\n",
-                    examples[i], cm_sb_cstr(&c_dump), cm_sb_cstr(&py_dump));
-            assert(0 && "differential IR dump mismatch");
-        }
-
-        cm_sb_destroy(&c_dump);
-        cm_sb_destroy(&py_dump);
+        lower_ir_from_source(&src, &mod);
+        cm_source_destroy(&src);
 
         char case_name[64];
-        snprintf(case_name, sizeof(case_name), "ex_%zu", i);
+        snprintf(case_name, sizeof(case_name), "c_ex_%zu", i);
+        assert(compile_ir_and_exec(&mod, case_name) == 0);
+        cm_ir_destroy(&mod);
+    }
+
+    const char *inline_fixtures[] = {
+        "int combine(int a, int b) { return a * 10 + b; }\n"
+        "int main(void) { int x = 1; int s = x + (x = 4); x = 1; int p = combine(x, x = 3); return s != 5 || p != 13; }",
+        "int factorial(int n) { if (n <= 1) return 1; return n * factorial(n - 1); }\n"
+        "int main(void) { return factorial(5) != 120; }",
+        "int main(void) { int sum = 0; int i = 0; while (i < 3) { sum = sum + i; i = i + 1; } "
+        "for (int j = 1; j <= 6; j = j + 1) { if (j == 2) continue; if (j == 5) break; sum = sum + j; } return sum != 11; }",
+        "int odd(int n); int even(int n) { if (n == 0) return 1; return odd(n - 1); } "
+        "int odd(int n) { if (n == 0) return 0; return even(n - 1); } int main(void) { return !even(10) || !odd(9); }",
+        "int main(void) { int touched = 0; if (0 && (touched = 4)) return 1; if (1 || (touched = 5)) { ; } return touched != 0; }"
+    };
+    for (size_t i = 0u; i < sizeof(inline_fixtures) / sizeof(inline_fixtures[0]); i++) {
+        CmDiagList diags;
+        CmSource src;
+        CmIrModule mod;
+        cm_diags_init(&diags);
+        assert(cm_source_from_memory("inline.cm", inline_fixtures[i], strlen(inline_fixtures[i]), &src, &diags) == CM_OK);
+        cm_diags_destroy(&diags);
+        lower_ir_from_source(&src, &mod);
+        cm_source_destroy(&src);
+
+        char case_name[64];
+        snprintf(case_name, sizeof(case_name), "c_inline_%zu", i);
         assert(compile_ir_and_exec(&mod, case_name) == 0);
         cm_ir_destroy(&mod);
     }
