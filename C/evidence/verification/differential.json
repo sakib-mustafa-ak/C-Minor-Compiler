@@ -1,0 +1,2530 @@
+{
+  "c_compiler": "/home/sakib/projects/c-minor-worktrees/agent-c-testing/C/build/cminorcc",
+  "python_reference": "/home/sakib/projects/c-minor-worktrees/agent-c-testing/Python/cminorcc",
+  "total": 146,
+  "positive": 85,
+  "negative": 61,
+  "passed": 146,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "B.1 precedence and comments",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "B.2 prototype and recursion",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "B.3 loops and shadowing",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "B.4 void calls and arguments",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "arithmetic",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "signed comparison",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "operand capture",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "argument capture",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "both operands and chained assignments",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "nested calls",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "skipped assignments",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "skipped calls",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "taken calls",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "nested logic as value and argument",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "captured value across logical join",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "shadowing and for storage",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "nested loop jumps",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "nested if, else and early returns",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "direct recursion",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "mutual recursion",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "six arguments",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "void calls and fallthrough",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "boundary",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "long left chain",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(;;)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(;;i=i+1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(;i<2;)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(;i<2;i=i+1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(i=0;;)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(i=0;;i=i+1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(i=0;i<2;)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(i=0;i<2;i=i+1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;;)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;;i=i+1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;i<2;)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "for(int i=0;i<2;i=i+1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "arithmetic",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "showcase",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "frontend",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "grouped assignment and restored variable",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ABI symbol collision avoidance",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "signed quotients and remainders",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 0",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 1",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 2",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 3",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 4",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 5",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "native ABI arity 6",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "CRLF, maximum literal and derived INT_MIN",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "source size 32768 bytes",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "source size 1048576 bytes",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "4000 or more tokens alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "16 nested blocks alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "16 nested parenthesized expressions alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "126 nested parenthesized expressions alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "32 definitions alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "64 locals alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "2048-character line alone",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 0,
+      "py_exit": 0,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: arithmetic (exit 11)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 11,
+      "py_exit": 11,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: signed comparison (exit 5)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 5,
+      "py_exit": 5,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: both operands and chained assignments (exit 79)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 79,
+      "py_exit": 79,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: nested calls (exit 8)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 8,
+      "py_exit": 8,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: skipped calls (exit 1)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 1,
+      "py_exit": 1,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: taken calls (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: nested logic as value and argument (exit 71)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 71,
+      "py_exit": 71,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: captured value across logical join (exit 4)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 4,
+      "py_exit": 4,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: nested loop jumps (exit 4)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 4,
+      "py_exit": 4,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: nested if, else and early returns (exit 24)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 24,
+      "py_exit": 24,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: direct recursion (exit 120)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 120,
+      "py_exit": 120,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: mutual recursion (exit 11)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 11,
+      "py_exit": 11,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: six arguments (exit 21)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 21,
+      "py_exit": 21,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: void calls and fallthrough (exit 6)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 6,
+      "py_exit": 6,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(;;) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(;;i=i+1) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(;i<2;) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(;i<2;i=i+1) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(i=0;;) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(i=0;;i=i+1) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(i=0;i<2;) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(i=0;i<2;i=i+1) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(int i=0;;) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(int i=0;;i=i+1) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(int i=0;i<2;) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "ir-raw: for(int i=0;i<2;i=i+1) (exit 2)",
+      "kind": "positive",
+      "stages": {
+        "tokens": true,
+        "ast": true,
+        "symbols": true,
+        "ir": true,
+        "llvm_ir": true
+      },
+      "c_exit": 2,
+      "py_exit": 2,
+      "native_match": true,
+      "error": "",
+      "passed": true
+    },
+    {
+      "case": "forward call",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "mutual recursion without prototype",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 20,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 20,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "return type conflict",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 19,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 19,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "arity conflict",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 17,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 17,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate definition",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 28,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 28,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "unresolved prototype",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 5,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 5,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown ordinary call",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "local before declaration",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate parameters",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 17,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 17,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate prototype names",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 17,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 17,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "parameter redeclared",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 18,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 18,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "inner binding gone",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 34,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 34,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "for binding gone",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 48,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 48,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "for body local unavailable in update",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "local hides callee",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 56,
+        "code": "CALL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 56,
+        "code": "CALL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "parameter hides callee",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 45,
+        "code": "CALL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 45,
+        "code": "CALL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "arithmetic assignment target",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 25,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 25,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "literal assignment target",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "function assignment target",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 40,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 40,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "call assignment target",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 40,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 40,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "assignment result is not lvalue",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 25,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 25,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "function as value",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 47,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 47,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void right operand",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 42,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 42,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void unary operand",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 39,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 39,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void logical operand",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 43,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 43,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void if condition",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 34,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 34,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void while condition",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 37,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 37,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void for condition",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 36,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 36,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void initializer",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 37,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 37,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void assignment value",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 40,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 40,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void argument",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 64,
+        "code": "CALL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 64,
+        "code": "CALL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void return value",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 38,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 38,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "too few arguments",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 47,
+        "code": "CALL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 47,
+        "code": "CALL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "too many arguments",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 47,
+        "code": "CALL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 47,
+        "code": "CALL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "seven parameters",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 43,
+        "code": "CALL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 43,
+        "code": "CALL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "break outside",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "CONTROL_FLOW_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "CONTROL_FLOW_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "continue after loop",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 27,
+        "code": "CONTROL_FLOW_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 27,
+        "code": "CONTROL_FLOW_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "int bare return",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void valued return",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 14,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 14,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "void return with void expression",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 14,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 14,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "int empty body",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 15,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 15,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "int body ends in if",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 16,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "int body ends in empty statement",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 25,
+        "code": "RETURN_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 25,
+        "code": "RETURN_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "missing main",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 1,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 1,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "main prototype only",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 5,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 5,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "main wrong return",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 6,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 6,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "main has parameters",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 5,
+        "code": "TYPE_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 5,
+        "code": "TYPE_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate main",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 31,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 31,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 include",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 1,
+        "code": "UNSUPPORTED_PREPROCESSING_DIRECTIVE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 1,
+        "code": "UNSUPPORTED_PREPROCESSING_DIRECTIVE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 digraph directive",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 1,
+        "code": "UNSUPPORTED_PREPROCESSING_DIRECTIVE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 1,
+        "code": "UNSUPPORTED_PREPROCESSING_DIRECTIVE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 unterminated comment",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 24,
+        "code": "LEXICAL_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 24,
+        "code": "LEXICAL_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 hexadecimal literal",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 26,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 26,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 literal range",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 26,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 26,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 leading zero",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 26,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 26,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 array",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 23,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 float",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 18,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 18,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 pointer",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 22,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 22,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 increment",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 30,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 30,
+        "code": "UNSUPPORTED_FEATURE"
+      },
+      "passed": true
+    },
+    {
+      "case": "B.5 duplicate initialized local",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 33,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 1,
+        "column": 33,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    },
+    {
+      "case": "example: invalid-directive.cm",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 2,
+        "column": 1,
+        "code": "UNSUPPORTED_PREPROCESSING_DIRECTIVE"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 2,
+        "column": 1,
+        "code": "UNSUPPORTED_PREPROCESSING_DIRECTIVE"
+      },
+      "passed": true
+    },
+    {
+      "case": "example: invalid-forward-call.cm",
+      "kind": "negative",
+      "c_status": 1,
+      "py_status": 1,
+      "c_diag": {
+        "path": "case.cm",
+        "line": 2,
+        "column": 12,
+        "code": "NAME_ERROR"
+      },
+      "py_diag": {
+        "path": "case.cm",
+        "line": 2,
+        "column": 12,
+        "code": "NAME_ERROR"
+      },
+      "passed": true
+    }
+  ]
+}
