@@ -76,3 +76,10 @@
 - **Files:** `C/src/studio_bridge.c`, `C/studio/*`, `C/evidence/studio/*`, `C/Makefile`
 - **Verification:** `make -C C test && make -C C sanitize` (all 7 compulsory suites + `test-studio-inspect` + `test-stress`: 0 errors, 0 leaks), `python3 -m unittest studio.test_studio -v` (8/8 passed on both release and ASan binaries), `clean_verify.py` (offline seccomp `verify` exit 0), zero `Python/compiler` imports verified.
 - **Verdict:** **PASS**
+
+## Phase C10 — Documentation, Presentation, Release Packaging & Final Adversarial Audit (Sakib + Bijoy)
+- **Agents:** `@documentation` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Neon (High))
+- **Branch / Commits:** `agent/c-documentation` -> `migration/c17-compiler` (`f4513a8` docs/presentation/viva, `8acb29a` root Makefile & `stage_release.py`)
+- **Archive:** `/home/sakib/projects/C-Minor-Compiler/build/C-Minor-Compiler-C-v2.0.zip` (`267,538` bytes, `120` entries = `119` allowlisted C files + `SHA256SUMS`, SHA256 `8f6c733a75078f684ab5875f4f1a745fd04daf9997a3269ceda1c93998271b01`). Original `C-Minor-Compiler-v1.0.zip` untouched (`0bf45fc64e75730dcb5a934014ee1a1a266f7602b48027a14bbf415dee018326`).
+- **Verification:** Extracted archive `119/119` `sha256sum -c`, `make verify` (8 C suites, 118/118 acceptance, 163+17 robustness, ASan+UBSan+LSan 0 leaks, `demo` exit 0), `studio.test_studio` (8/8 OK), `clean_verify.py` (79 files, seccomp `EPERM`), `audit_ledger.py` (98 IDs: `87 PASS, 11 REVIEW_REQUIRED`), and full Git/attribution/isolation audit.
+- **Final Adversarial Audit Verdict:** **PASS**

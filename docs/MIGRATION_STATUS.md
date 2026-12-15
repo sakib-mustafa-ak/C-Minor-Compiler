@@ -29,7 +29,7 @@
 | C7 | Driver & native toolchain | **COMPLETE** | `agent/c-driver` -> `migration/c17-compiler` | **PASS** (`1448bd2`) | Bijoy-assigned (attribution PENDING); standalone `C/build/cminorcc` zero-Python, 8/8 native ELF, ASan+LSan passed |
 | C8 | Integration & full verification | **COMPLETE** | `agent/c-testing` -> `migration/c17-compiler` | **PASS** (`49f973e`, `adcf97d`) | 118/118 acceptance, 163/163+17/17 robustness, 146/146 diff, 32KiB boundary, ASan/LSan 0, clean-copy 0, 87 PASS / 11 REVIEW_REQUIRED |
 | C9 | CMinor Studio integration | **COMPLETE** | `agent/c-studio` -> `migration/c17-compiler` | **PASS** (`8d22a6f`) | Sakib-assigned; `cminor-studio-inspect` + `C/studio/` zero `Python/compiler`, 8/8 `test_studio`, ASan/LSan 0 |
-| C10 | Documentation & release packaging | **IN_PROGRESS** | `agent/c-documentation` | — | Wave 9 (Sakib + Bijoy) + Final Adversarial Audit |
+| C10 | Documentation & release packaging | **COMPLETE** | `agent/c-documentation` -> `migration/c17-compiler` | **PASS** (`f4513a8`, `8acb29a`) | 16 C docs, 15-slide presentation, 45-Q viva guide, `C-Minor-Compiler-C-v2.0.zip` (`8f6c733a...`) & Final Adversarial Audit PASS |
 
 ## Phase C0 Verification Summary
 - `make python-build`: exit 0 (`Python syntax checked: 15 files`)

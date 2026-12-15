@@ -26,3 +26,8 @@
 - **Honest AI Disclosure:** Implementation and verification during the autonomous C17 migration are performed by Swarm AI workers (`@repository`, `@foundation`, `@lexer`, `@parser`, `@semantics`, `@ir`, `@backend`, `@driver`, `@testing`, `@studio`, `@documentation` on Gemini 4 Hydrogen (High); `@verifier` on Gemini 4 Carbon (High); `@coordinator`). Assignment of responsibility does not establish personal student authorship; student walkthroughs and faculty review remain open.
 
 See [docs/TEAM_RESPONSIBILITIES.md](docs/TEAM_RESPONSIBILITIES.md) and [docs/COMMIT_RESPONSIBILITY_MAP.md](docs/COMMIT_RESPONSIBILITY_MAP.md).
+
+## Final Migration Attribution Summary (C0–C10)
+- **Sakib Mustafa (`sakib-mustafa-ak`):** Verified Git author on all migration commits (`147903390+sakib-mustafa-ak@users.noreply.github.com` on post-Addendum commits; `sakib.mustafa.co@gmail.com` on earlier C0–C3 commits). Assigned C1, C2, C3, C4, C8 (frontend/ASan), C9, C10 (frontend/Studio docs).
+- **Shahedul Islam Bijoy (`platinum-diode`):** Intended Git identity `Shahedul Islam Bijoy <295977058+platinum-diode@users.noreply.github.com>` recorded with attribution **PENDING** personal authorization and walkthrough. Assigned C5, C6, C7, C8 (backend/robustness/native), C10 (backend/driver docs & release verification).
+- **AI Assistance:** All C0–C10 modules and verification gates were executed by Swarm AI agents with honest disclosure in `C/docs/AI_ASSISTANCE.md` and `docs/COMMIT_RESPONSIBILITY_MAP.md`.
