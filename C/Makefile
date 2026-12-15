@@ -1,4 +1,4 @@
-.PHONY: build test test-foundation test-lexer test-parser test-semantics test-ir test-backend sanitize acceptance robustness demo verify studio clean
+.PHONY: build test test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli sanitize acceptance robustness demo verify studio clean
 
 .DEFAULT_GOAL := build
 
@@ -27,21 +27,30 @@ OBJ_DIR := $(BUILD_DIR)/obj
 BIN_DIR := $(BUILD_DIR)/bin
 
 FOUNDATION_SRCS := src/arena.c src/strbuf.c src/diagnostics.c src/source.c
+COMPILER_SRCS := $(FOUNDATION_SRCS) src/tokens.c src/lexer.c src/ast.c src/parser.c src/symbols.c src/semantics.c src/ir.c src/ir_generator.c src/ir_validator.c src/llvm_backend.c src/toolchain.c src/driver.c
+
 FOUNDATION_OBJS := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(FOUNDATION_SRCS))
+COMPILER_OBJS := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(COMPILER_SRCS))
 LEXER_OBJS := $(FOUNDATION_OBJS) $(OBJ_DIR)/tokens.o $(OBJ_DIR)/lexer.o
 PARSER_OBJS := $(LEXER_OBJS) $(OBJ_DIR)/ast.o $(OBJ_DIR)/parser.o
 SEMANTICS_OBJS := $(PARSER_OBJS) $(OBJ_DIR)/symbols.o $(OBJ_DIR)/semantics.o
 IR_OBJS := $(SEMANTICS_OBJS) $(OBJ_DIR)/ir.o $(OBJ_DIR)/ir_generator.o $(OBJ_DIR)/ir_validator.o $(OBJ_DIR)/llvm_backend.o
 BACKEND_OBJS := $(OBJ_DIR)/arena.o $(OBJ_DIR)/strbuf.o $(OBJ_DIR)/diagnostics.o $(OBJ_DIR)/llvm_backend.o
 
+CMINORCC_BIN := $(BIN_DIR)/cminorcc
 FOUNDATION_BIN := $(BIN_DIR)/test_foundation
 LEXER_BIN := $(BIN_DIR)/test_lexer
 PARSER_BIN := $(BIN_DIR)/test_parser
 SEMANTICS_BIN := $(BIN_DIR)/test_semantics
 IR_BIN := $(BIN_DIR)/test_ir
 BACKEND_BIN := $(BIN_DIR)/test_backend
+CLI_BIN := $(BIN_DIR)/test_cli
 
 $(OBJ_DIR)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/main.o: src/main.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -69,6 +78,21 @@ $(OBJ_DIR)/test_backend.o: tests/backend/test_backend.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/test_cli.o: tests/cli/test_cli.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(CMINORCC_BIN): $(COMPILER_OBJS) $(OBJ_DIR)/main.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+build/cminorcc: $(CMINORCC_BIN)
+	@mkdir -p build
+	cp $(CMINORCC_BIN) build/cminorcc
+
+build: build/cminorcc
+	./build/cminorcc --capabilities
+
 $(FOUNDATION_BIN): $(FOUNDATION_OBJS) $(OBJ_DIR)/test_foundation.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
@@ -93,6 +117,10 @@ $(BACKEND_BIN): $(BACKEND_OBJS) $(OBJ_DIR)/test_backend.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
+$(CLI_BIN): $(COMPILER_OBJS) $(OBJ_DIR)/test_cli.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
 test-foundation: $(FOUNDATION_BIN)
 	$(FOUNDATION_BIN)
 
@@ -111,14 +139,17 @@ test-ir: $(IR_BIN)
 test-backend: $(BACKEND_BIN)
 	$(BACKEND_BIN)
 
-test: test-foundation test-lexer test-parser test-semantics test-ir test-backend
+test-cli: $(CMINORCC_BIN) $(CLI_BIN)
+	CMINORCC_BIN=$(CMINORCC_BIN) $(CLI_BIN)
+
+test: test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli
 
 sanitize:
 	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test
 
-build acceptance robustness demo verify studio:
-	@echo "error: C/$@ is not yet implemented (Phase C2/C6 unit stages only; full compiler not yet built)." >&2
-	@echo "Run 'make -C C test' or 'make -C C sanitize' for implemented stage tests." >&2
+acceptance robustness demo verify studio:
+	@echo "error: C/$@ is not yet implemented (Phase C7 driver built; Phase C8/C9 pending)." >&2
+	@echo "Run 'make -C C build', 'make -C C test', or 'make -C C sanitize'." >&2
 	exit 1
 
 clean:

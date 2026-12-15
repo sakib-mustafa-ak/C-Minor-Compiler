@@ -55,3 +55,11 @@
 - **Verification:** `make -C C test-ir` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 9/9 differential `--dump-ir` and `--emit-backend-ir` byte-for-byte parity vs `Python/cminorcc`, 12/12 end-to-end native ELF execution tests (`x + (x = 4)`, `combine(x, x = 3)`, short-circuiting, loops, `showcase.cm`, `mutual-recursion.cm`), 24 malformed IR validator rejection cases.
 - **Sanitizer results:** 0 errors, 0 leaks.
 - **Verdict:** **PASS**
+
+## Phase C7 — Standalone C17 Driver & Native Toolchain (Shahedul Islam Bijoy — Attribution PENDING)
+- **Agents:** `@driver` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Neon (High))
+- **Branch / Commit:** `agent/c-driver` -> `migration/c17-compiler` (`1448bd2`)
+- **Files:** `C/src/{toolchain,driver,main}.c`, `C/tests/cli/test_cli.c`, `C/examples/*.cm`
+- **Verification:** `make -C C build` (`C/build/cminorcc` standalone ELF, `ldd` shows only `libc.so.6`), `make -C C test` (all 7 suites including `test-cli`), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`), 8/8 native ELF builds (`arithmetic.cm`, `frontend.cm`, `shadowing.cm`, `showcase.cm`, Appendix B.1–B.4), 6/6 stub-`llc` error preservation tests, FIFO/shell-metacharacter/determinism checks.
+- **Sanitizer results:** 0 errors, 0 leaks.
+- **Verdict:** **PASS**

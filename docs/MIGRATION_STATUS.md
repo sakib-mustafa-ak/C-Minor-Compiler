@@ -26,8 +26,8 @@
 | C4 | Semantic analysis & symbols | **COMPLETE** | `agent/c-semantics` -> `migration/c17-compiler` | **PASS** (`2cfac5e`) | Sakib-assigned; 32 KiB Frontend Gate & 22+36 differential checks passed |
 | C5 | Independent IR & validator | **COMPLETE** | `agent/c-ir` -> `migration/c17-compiler` | **PASS** (`4fb6f95`, `ffabc54`) | Bijoy-assigned (attribution PENDING); `@verifier` fallback `gemini-4-neon-high`; 9/9 IR+LLVM dump parity & 12/12 native exec |
 | C6 | LLVM backend | **COMPLETE** | `agent/c-backend` -> `migration/c17-compiler` | **PASS** (`1736336`) | Bijoy-assigned (Git attribution PENDING); native `llc`+`gcc` ELF execution & ASan passed |
-| C7 | Driver & native toolchain | **IN_PROGRESS** | `agent/c-driver` | — | Wave 6 (Bijoy-assigned, attribution PENDING) |
-| C8 | Integration & full verification | NOT_STARTED | `migration/c17-compiler` | — | Depends on C7 |
+| C7 | Driver & native toolchain | **COMPLETE** | `agent/c-driver` -> `migration/c17-compiler` | **PASS** (`1448bd2`) | Bijoy-assigned (attribution PENDING); standalone `C/build/cminorcc` zero-Python, 8/8 native ELF, ASan+LSan passed |
+| C8 | Integration & full verification | **IN_PROGRESS** | `agent/c-testing` | — | Wave 7 (Sakib frontend/ASan + Bijoy backend/robustness) |
 | C9 | CMinor Studio integration | NOT_STARTED | `agent/c-studio` | — | Depends on C7–C8 |
 | C10 | Documentation & release packaging | NOT_STARTED | `agent/c-documentation` | — | Depends on C8–C9 |
 
