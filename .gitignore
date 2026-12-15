@@ -27,6 +27,8 @@ Python/docs/C_Minor_Compiler_SRS_v1_0.pdf
 Python/docs/SRS.txt
 C/docs/C_Minor_Compiler_SRS_v1_0.pdf
 C/docs/SRS.txt
+Python/docs
+C/docs
 
 # Duplicate local specification files
 /C_Minor_Compiler_SRS_v1_0.pdf
