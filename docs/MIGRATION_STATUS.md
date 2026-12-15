@@ -24,7 +24,7 @@
 | C2 | Lexical analysis | **COMPLETE** | `agent/c-lexer` -> `migration/c17-compiler` | **PASS** (`7d28a46`) | Sakib-assigned; 100% differential parity vs Python, ASan+UBSan+LSan passed |
 | C3 | Parser & AST | **COMPLETE** | `agent/c-parser` -> `migration/c17-compiler` | **PASS** (`ef565a6`) | Sakib-assigned; 20/20 + 21/21 differential AST parity, ASan+UBSan+LSan passed |
 | C4 | Semantic analysis & symbols | **COMPLETE** | `agent/c-semantics` -> `migration/c17-compiler` | **PASS** (`2cfac5e`) | Sakib-assigned; 32 KiB Frontend Gate & 22+36 differential checks passed |
-| C5 | Independent IR & validator | **IN_PROGRESS** | `agent/c-ir` | — | Wave 5 (Bijoy-assigned, attribution PENDING) |
+| C5 | Independent IR & validator | **AWAITING_VERIFIER** | `agent/c-ir` (`4fb6f95`, `ffabc54`) | **BLOCKED (Quota 0%)** | Implementation committed & self-tested; paused at `@verifier` gate due to 0% Gemini quota (resets `2026-12-15T02:34:12Z`) |
 | C6 | LLVM backend | **COMPLETE** | `agent/c-backend` -> `migration/c17-compiler` | **PASS** (`1736336`) | Bijoy-assigned (Git attribution PENDING); native `llc`+`gcc` ELF execution & ASan passed |
 | C7 | Driver & native toolchain | NOT_STARTED | `agent/c-driver` | — | Depends on C2–C6 |
 | C8 | Integration & full verification | NOT_STARTED | `migration/c17-compiler` | — | Depends on C7 |
@@ -39,3 +39,8 @@
 - `cd Python && python3 scripts/clean_verify.py`: exit 0 (44 allowlisted files, offline `EPERM` seccomp filter, `42` tests + `163` robustness + native showcase)
 - `cd Python && python3 scripts/audit_ledger.py --srs /home/sakib/projects/C-Minor-Compiler/docs/SRS.txt`: exit 0 (`98 compulsory IDs, exact match`)
 - `make c-build`, `make c-test`, `make c-verify`, `make build`, `make test`, `make verify`, `make demo`: all fail honestly (non-zero exit) until C stages are implemented.
+
+## Active Blocker (Paused at Phase C5 Verification Gate)
+- **Cause:** Both `@verifier` models authorized by the mission (`gemini-4-carbon-high` -> 429 third-party 5h limit; `gemini-4-neon-high` -> 429 individual quota 0%) and all `gemini-4-hydrogen-*` worker models reached **0% quota** (`resets: 2026-12-15T02:34:12Z`). Per mission rules, unavailable models were NOT silently substituted and unverified Phase C5 commits were NOT merged.
+- **Preserved work:** Phase C5 commits `4fb6f95` (`feat(c-ir): implement independent three-address IR and generator`) and `ffabc54` (`feat(c-ir-validator): implement independent IR validator and IR test suite`) remain safely preserved on branch `agent/c-ir` in `/home/sakib/projects/c-minor-worktrees/agent-c-ir`.
+- **How to resume:** After quota resets (`2026-12-15T02:34:12Z`), wake `@verifier` to audit `agent/c-ir` (`4fb6f95`, `ffabc54`), merge C5 into `migration/c17-compiler`, and continue autonomously through C7, C8, C9, and C10.
