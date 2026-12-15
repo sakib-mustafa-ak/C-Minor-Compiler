@@ -28,8 +28,8 @@
 | C6 | LLVM backend | **COMPLETE** | `agent/c-backend` -> `migration/c17-compiler` | **PASS** (`1736336`) | Bijoy-assigned (Git attribution PENDING); native `llc`+`gcc` ELF execution & ASan passed |
 | C7 | Driver & native toolchain | **COMPLETE** | `agent/c-driver` -> `migration/c17-compiler` | **PASS** (`1448bd2`) | Bijoy-assigned (attribution PENDING); standalone `C/build/cminorcc` zero-Python, 8/8 native ELF, ASan+LSan passed |
 | C8 | Integration & full verification | **COMPLETE** | `agent/c-testing` -> `migration/c17-compiler` | **PASS** (`49f973e`, `adcf97d`) | 118/118 acceptance, 163/163+17/17 robustness, 146/146 diff, 32KiB boundary, ASan/LSan 0, clean-copy 0, 87 PASS / 11 REVIEW_REQUIRED |
-| C9 | CMinor Studio integration | **IN_PROGRESS** | `agent/c-studio` | — | Wave 8 (Sakib-assigned) |
-| C10 | Documentation & release packaging | NOT_STARTED | `agent/c-documentation` | — | Depends on C8–C9 |
+| C9 | CMinor Studio integration | **COMPLETE** | `agent/c-studio` -> `migration/c17-compiler` | **PASS** (`8d22a6f`) | Sakib-assigned; `cminor-studio-inspect` + `C/studio/` zero `Python/compiler`, 8/8 `test_studio`, ASan/LSan 0 |
+| C10 | Documentation & release packaging | **IN_PROGRESS** | `agent/c-documentation` | — | Wave 9 (Sakib + Bijoy) + Final Adversarial Audit |
 
 ## Phase C0 Verification Summary
 - `make python-build`: exit 0 (`Python syntax checked: 15 files`)

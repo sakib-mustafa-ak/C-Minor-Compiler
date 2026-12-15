@@ -15,7 +15,7 @@ This document tracks architectural and behavioral parity between the preserved P
 | Independent IR & Validator | `Python/compiler/ir.py`, `ir_generator.py`, `ir_validator.py` | `C/src/ir.c`, `C/src/ir_generator.c`, `C/src/ir_validator.c` | C17 C5 PASS (`4fb6f95`, `ffabc54`) |
 | LLVM Backend | `Python/compiler/llvm_backend.py` | `C/src/llvm_backend.c` | C17 C6 PASS (`1736336`) |
 | CLI Driver & Toolchain | `Python/compiler/driver.py`, `toolchain.py`, `Python/cminorcc` | `C/src/main.c`, `C/src/driver.c`, `C/src/toolchain.c` -> `C/build/cminorcc` | C17 C7 PASS (`1448bd2`) |
-| Optional Studio | `Python/studio/` | Planned (`C/` Studio integration in Phase C9) | C17 NOT_STARTED |
+| Optional Studio | `Python/studio/` | `C/src/studio_bridge.c` (`cminor-studio-inspect`) + `C/studio/` | C17 C9 PASS (`8d22a6f`) |
 
 ## Key Engineering Differences (Planned)
 - **Memory & Ownership:** Python relies on garbage collection and frozen dataclasses; C17 will use explicit arena/owner-scoped allocations verified with AddressSanitizer and UndefinedBehaviorSanitizer (`-fsanitize=address,undefined`).
