@@ -1,0 +1,36 @@
+int fact(int n) {
+    if (n < 2) return 1;
+    return n * fact(n - 1);
+}
+
+int combine(int a, int b) {
+    return a * 10 + b;
+}
+
+int main(void) {
+    int x = 1;
+    int operand = x + (x = 4);
+    x = 1;
+    int argument = combine(x, x = 3);
+    if (operand != 5 || argument != 13) return 1;
+
+    int sum = 0;
+    for (int i = 0; i < 5; i = i + 1) {
+        if (i == 1) continue;
+        if (i == 4) break;
+        sum = sum + i;
+    }
+
+    int steps = 0;
+    while (steps < 3) {
+        steps = steps + 1;
+        if (steps == 2) continue;
+        { int sum = 99; sum = sum + 1; }
+    }
+
+    int touched = 0;
+    if (0 && (touched = fact(3))) return 2;
+    if (!(1 || (touched = 5))) return 3;
+    if (sum != 5 || fact(5) != 120 || touched != 0) return 4;
+    return 0;
+}
