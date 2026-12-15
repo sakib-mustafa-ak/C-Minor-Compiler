@@ -63,3 +63,9 @@
 - **Verification:** `make -C C build` (`C/build/cminorcc` standalone ELF, `ldd` shows only `libc.so.6`), `make -C C test` (all 7 suites including `test-cli`), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`), 8/8 native ELF builds (`arithmetic.cm`, `frontend.cm`, `shadowing.cm`, `showcase.cm`, Appendix B.1–B.4), 6/6 stub-`llc` error preservation tests, FIFO/shell-metacharacter/determinism checks.
 - **Sanitizer results:** 0 errors, 0 leaks.
 - **Verdict:** **PASS**
+
+## Phase C8 — Full Acceptance, Robustness, Differential & Sanitizer Verification (Sakib + Bijoy)
+- **Agents:** `@testing` (Gemini 4 Hydrogen (High)), `@verifier` (Gemini 4 Neon (High))
+- **Branch / Commits:** `agent/c-testing` -> `migration/c17-compiler` (`49f973e` suites/scripts, `adcf97d` traceability/evidence)
+- **Verification:** `make -C C verify` (exit 0), `acceptance` (**118/118**: 59 native + 59 negative), `robustness` (**163/163** + **17/17** CMEM, 0 crashes, 0 timeouts), `differential` (**146/146** vs Python), `sanitize` (ASan+UBSan+LSan across 7 suites + `test_stress`: 0 errors, 0 leaks), 32,768-byte boundary native exit 0, `demo` (genuine C ELF showcase), `clean_verify.py` (61 C-only files, seccomp `EPERM`, offline `verify` exit 0), `audit_ledger.py` (98 compulsory IDs: `87 PASS, 11 REVIEW_REQUIRED`).
+- **Verdict:** **PASS**
