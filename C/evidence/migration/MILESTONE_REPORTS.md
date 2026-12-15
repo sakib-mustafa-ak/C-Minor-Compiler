@@ -47,3 +47,11 @@
 - **Verification:** `make -C C test-semantics` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 22/22 example + 36/36 synthetic differential checks vs `Python/cminorcc --dump-symbols` (byte-for-byte identical), combined >= 32 KiB / >= 4000-token / 16-block / 16-expr / 32-fn / 6-param / 64-local / >= 2048-col Frontend Integration Gate passed.
 - **Sanitizer results:** 0 errors, 0 leaks.
 - **Verdict:** **PASS**
+
+## Phase C5 — Independent Student IR, Generation & Validation (Shahedul Islam Bijoy — Attribution PENDING)
+- **Agents:** `@ir` (Gemini 4 Hydrogen (High)), `@verifier` (switched from Gemini 4 Carbon (High) after 429 limit to Gemini 4 Neon (High) per Section 4 fallback rules)
+- **Branch / Commits:** `agent/c-ir` -> `migration/c17-compiler` (`4fb6f95` IR + generator, `ffabc54` IR validator + tests)
+- **Files:** `C/src/ir.c`, `C/src/ir_generator.c`, `C/src/ir_validator.c`, `C/tests/ir/test_ir.c`
+- **Verification:** `make -C C test-ir` (exit 0), `make -C C sanitize` (`ASAN_OPTIONS=detect_leaks=1`, exit 0), 9/9 differential `--dump-ir` and `--emit-backend-ir` byte-for-byte parity vs `Python/cminorcc`, 12/12 end-to-end native ELF execution tests (`x + (x = 4)`, `combine(x, x = 3)`, short-circuiting, loops, `showcase.cm`, `mutual-recursion.cm`), 24 malformed IR validator rejection cases.
+- **Sanitizer results:** 0 errors, 0 leaks.
+- **Verdict:** **PASS**
