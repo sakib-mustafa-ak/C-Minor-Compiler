@@ -1,14 +1,23 @@
-.PHONY: build test verify demo \
+.PHONY: build test verify demo studio \
 	python-build python-test python-robustness python-demo python-verify python-studio python-stage \
 	c-build c-test c-acceptance c-robustness c-sanitize c-demo c-verify c-studio
 
 .DEFAULT_GOAL := build
 
-build test verify demo:
-	@echo "error: default '$@' target is disabled during C17 migration (Phase C0)." >&2
-	@echo "C/ will become the default implementation once C17 migration and verification are complete." >&2
-	@echo "Run 'make python-verify' for the preserved Python v1.0 behavioral reference." >&2
-	@exit 1
+build:
+	$(MAKE) -C C build
+
+test:
+	$(MAKE) -C C test
+
+verify:
+	$(MAKE) -C C verify
+
+demo:
+	$(MAKE) -C C demo
+
+studio:
+	$(MAKE) -C C studio
 
 python-build:
 	$(MAKE) -C Python build
