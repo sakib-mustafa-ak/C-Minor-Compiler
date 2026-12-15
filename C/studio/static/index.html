@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMinor Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">{ }</span> CMinor Studio</div>
+    <span class="current-file" id="toolbar-file"></span>
+    <div class="actions" aria-label="Compiler actions">
+      <button id="check" disabled><span aria-hidden="true">✓</span> Check</button>
+      <button id="compile" class="primary" disabled><span aria-hidden="true">▰</span> Compile</button>
+      <button id="run" disabled aria-describedby="run-note"><span aria-hidden="true">▶</span> Run Example</button>
+    </div>
+    <span id="run-note" class="visually-hidden">Execution is available only for unedited trusted examples.</span>
+    <div class="toolbar-end">
+      <span id="toolbar-target" class="toolbar-target"></span>
+      <span id="state" class="state" role="status">Loading workspace</span>
+      <label class="presentation" title="Larger code text"><input type="checkbox" id="projector"> Projector</label>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <section>
+        <h2>Examples</h2>
+        <ul id="examples" class="examples"></ul>
+      </section>
+      <section>
+        <h2>Compiler pipeline</h2>
+        <ol id="pipeline" class="pipeline"></ol>
+      </section>
+      <section class="sidebar-links">
+        <button id="verification">Verification results <span aria-hidden="true">↗</span></button>
+        <button id="documentation">Documentation <span aria-hidden="true">↗</span></button>
+      </section>
+    </aside>
+    <div class="workbench">
+      <div class="split">
+        <section class="editor-panel" aria-labelledby="source-heading">
+          <div class="panel-bar">
+            <h1 id="source-heading">Source editor</h1>
+            <button id="reset" disabled>Reset example</button>
+          </div>
+          <div class="file-tab"><span aria-hidden="true">□</span> <span id="editor-file"></span></div>
+          <div class="edit-frame">
+            <div id="gutter" class="gutter" aria-hidden="true"></div>
+            <div class="edit-code">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea id="source" aria-label="C Minor source" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" disabled></textarea>
+            </div>
+          </div>
+        </section>
+        <section class="inspector" aria-labelledby="inspect-heading">
+          <div class="panel-bar"><h2 id="inspect-heading">Stage inspector</h2></div>
+          <div id="tabs" class="tabs" role="tablist" aria-label="Compiler artifacts"></div>
+          <div id="inspection" class="inspection" role="tabpanel" tabindex="0"></div>
+        </section>
+      </div>
+      <section class="console" aria-labelledby="console-heading">
+        <div class="panel-bar">
+          <h2 id="console-heading">Execution console</h2>
+          <span id="outcome" class="muted"></span>
+          <button id="clear-console">Clear</button>
+        </div>
+        <pre id="console-log" tabindex="0" aria-label="Compiler and execution output"></pre>
+      </section>
+    </div>
+  </main>
+  <footer class="statusbar">
+    <span id="version"></span><span id="target"></span><span id="llvm-version"></span>
+    <span id="architecture-note">Compulsory compiler: 100% C17 · Optional Studio UI: Python</span>
+    <span id="cursor">Ln 1, Col 1</span>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="panel-bar"><h2 id="dialog-title"></h2><form method="dialog"><button>Close</button></form></div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

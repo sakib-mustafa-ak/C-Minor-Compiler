@@ -1,0 +1,6 @@
+int main(void) {
+    int touched = 0;
+    if (0 && (touched = 4)) return 1;
+    if (1 || (touched = 5)) { ; }
+    return touched != 0;
+}

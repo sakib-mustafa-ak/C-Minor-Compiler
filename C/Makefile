@@ -1,4 +1,4 @@
-.PHONY: build test test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli test-stress sanitize acceptance robustness demo verify studio clean
+.PHONY: build test test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli test-stress test-studio-inspect sanitize acceptance robustness demo verify studio clean
 
 .DEFAULT_GOAL := build
 
@@ -38,6 +38,7 @@ IR_OBJS := $(SEMANTICS_OBJS) $(OBJ_DIR)/ir.o $(OBJ_DIR)/ir_generator.o $(OBJ_DIR
 BACKEND_OBJS := $(OBJ_DIR)/arena.o $(OBJ_DIR)/strbuf.o $(OBJ_DIR)/diagnostics.o $(OBJ_DIR)/llvm_backend.o
 
 CMINORCC_BIN := $(BIN_DIR)/cminorcc
+INSPECT_BIN := $(BIN_DIR)/cminor-studio-inspect
 FOUNDATION_BIN := $(BIN_DIR)/test_foundation
 LEXER_BIN := $(BIN_DIR)/test_lexer
 PARSER_BIN := $(BIN_DIR)/test_parser
@@ -91,11 +92,19 @@ $(CMINORCC_BIN): $(COMPILER_OBJS) $(OBJ_DIR)/main.o
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
+$(INSPECT_BIN): $(IR_OBJS) $(OBJ_DIR)/studio_bridge.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
 build/cminorcc: $(CMINORCC_BIN)
 	@mkdir -p build
 	cp $(CMINORCC_BIN) build/cminorcc
 
-build: build/cminorcc
+build/cminor-studio-inspect: $(INSPECT_BIN)
+	@mkdir -p build
+	cp $(INSPECT_BIN) build/cminor-studio-inspect
+
+build: build/cminorcc build/cminor-studio-inspect
 	./build/cminorcc --capabilities
 
 $(FOUNDATION_BIN): $(FOUNDATION_OBJS) $(OBJ_DIR)/test_foundation.o
@@ -154,7 +163,19 @@ test-cli: $(CMINORCC_BIN) $(CLI_BIN)
 test-stress: $(CMINORCC_BIN) $(STRESS_BIN)
 	CMINORCC_BIN=$(CMINORCC_BIN) $(STRESS_BIN)
 
-test: test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli
+test-studio-inspect: $(INSPECT_BIN)
+	@set -e; \
+	tmp_err=$$(mktemp); \
+	trap 'rm -f "$$tmp_err"' EXIT; \
+	"$(INSPECT_BIN)" examples/showcase.cm >/dev/null 2>"$$tmp_err"; test ! -s "$$tmp_err"; \
+	"$(INSPECT_BIN)" --check examples/showcase.cm >/dev/null 2>"$$tmp_err"; test ! -s "$$tmp_err"; \
+	set +e; "$(INSPECT_BIN)" examples/invalid-forward-call.cm >/dev/null 2>"$$tmp_err"; rc=$$?; set -e; \
+	test $$rc -eq 1; test ! -s "$$tmp_err"; \
+	set +e; "$(INSPECT_BIN)" examples/invalid-directive.cm >/dev/null 2>"$$tmp_err"; rc=$$?; set -e; \
+	test $$rc -eq 1; test ! -s "$$tmp_err"; \
+	echo "studio-inspect tests: ALL PASSED"
+
+test: test-foundation test-lexer test-parser test-semantics test-ir test-backend test-cli test-studio-inspect
 
 sanitize:
 	ASAN_OPTIONS=detect_leaks=1 $(MAKE) BUILD=asan test test-stress
@@ -172,9 +193,7 @@ demo: build
 verify: build test acceptance robustness sanitize demo
 
 studio:
-	@echo "error: C/$@ is not yet implemented (Phase C9 Studio pending)." >&2
-	@echo "Run 'make -C C verify' for all compulsory C17 verification targets." >&2
-	exit 1
+	$(MAKE) build && python3 -m studio.server
 
 clean:
 	rm -rf build
