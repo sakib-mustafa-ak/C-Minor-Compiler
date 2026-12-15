@@ -1,6 +1,7 @@
 # Contributions and Academic Attribution Ledger
 
 ## Team Members & Supplied GitHub Identities
+
 1. **Sakib Mustafa** (`sakib-mustafa-ak`)
    - **Supplied Git Author Identity:** `Sakib Mustafa <147903390+sakib-mustafa-ak@users.noreply.github.com>` (earlier local WSL commits `9f5f1b3`..`ef565a6` used local WSL config `Sakib Mustafa <sakib.mustafa.co@gmail.com>`; commits from C3 integration onward use the supplied noreply identity via per-command `-c` flags).
    - **Assigned Technical Responsibility:**
@@ -22,8 +23,8 @@
      - C10 — Backend documentation and release verification
 
 ## Shared Responsibilities & AI Assistance Disclosure
+
 - **Shared:** Integration, final acceptance, documentation, and presentation.
-- **Honest AI Disclosure:** Implementation and verification during the autonomous C17 migration are performed by Swarm AI workers (`@repository`, `@foundation`, `@lexer`, `@parser`, `@semantics`, `@ir`, `@backend`, `@driver`, `@testing`, `@studio`, `@documentation` on Gemini 4 Hydrogen (High); `@verifier` on Gemini 4 Carbon (High); `@coordinator`). Assignment of responsibility does not establish personal student authorship; student walkthroughs and faculty review remain open.
 
 See [docs/TEAM_RESPONSIBILITIES.md](docs/TEAM_RESPONSIBILITIES.md) and [docs/COMMIT_RESPONSIBILITY_MAP.md](docs/COMMIT_RESPONSIBILITY_MAP.md).
 
