@@ -98,7 +98,7 @@ Trace each invariant directly in the source lines below, reproduce the outputs i
   - Acceptance & showcase scripts: `C/tests/acceptance/run_acceptance.py` (59 positive native ELF + 59 negative = 118 cases), `C/scripts/capture_showcase.py:24-122` (`cminorcc` -> `gcc -c` -> `gcc -no-pie` -> `./executable` + `file` + `readelf -h -s -d`), `C/tests/differential/run_differential.py` (146 parity checks vs `Python/`).
 - **Invariants to Trace & Explain Personally:**
   1. **GCC receives only `.s` / `.o`:** Verify in `C/tests/cli/test_cli.c:742-756`, `C/tests/backend/test_backend.c:297-301`, and `C/scripts/capture_showcase.py:26-29` that `gcc` is invoked strictly as assembler/linker (`gcc -c <file>.s -o <file>.o`, `gcc -no-pie <file>.o -o <exe>`), never on `.cm` source.
-  2. **System V AMD64 ABI & signed semantics:** Trace `test_six_params_and_void_function` (`C/tests/backend/test_backend.c:541-620`) and `run_acceptance.py:180-208` (6 integer arguments, ABI symbol collision avoidance, signed `/`, `%`, and derived `INT_MIN`).
+  2. **System V AMD64 ABI & signed semantics:** Trace `test_six_params_and_void_function` (`C/tests/backend/test_backend.c:541-620`) and `C/tests/acceptance/run_acceptance.py:180-208` (6 integer arguments, ABI symbol collision avoidance, signed `/`, `%`, and derived `INT_MIN`).
 - **WSL Reproduction Commands:**
   ```bash
   cd /home/sakib/projects/c-minor-worktrees/contributions-platinum-diode
@@ -126,7 +126,7 @@ Every item below was verified directly in the current codebase (`contributions/p
      - Chained logical expressions inside `while`/`for` conditions (e.g., `while ((a && b) || (c && d))`), verifying `merge` slot reads/writes inside loop CFG cycles pass `cm_fn_check_merge_read` (`C/src/ir_validator.c:953-996`).
 
 2. **`C/tests/backend/test_backend.c` (`test_signed_comparisons` / `test_error_handling` at `389-440`, `716-831`):**
-   - **Boundary constants (`INT32_MIN` / `INT32_MAX`):** `test_backend.c:10` includes `<limits.h>`, yet neither `INT_MIN`/`INT32_MIN` (`-2147483648`) nor `INT_MAX` is exercised in `test_signed_comparisons` or `test_arithmetic_and_entry_order` (verified absent across `test_backend.c`, `test_ir.c`, `test_cli.c`). Adding signed comparisons and unary `+`/`-` with `INT32_MIN` and `INT32_MAX` directly tests `cm_llvm_emit_cmp` (`slt`/`sgt`) and `cm_llvm_append_operand` formatting (`C/src/llvm_backend.c:93-94`).
+   - **Boundary constants (`INT32_MIN` / `INT32_MAX`):** `C/tests/backend/test_backend.c:10` includes `<limits.h>`, yet neither `INT_MIN`/`INT32_MIN` (`-2147483648`) nor `INT_MAX` is exercised in `test_signed_comparisons` or `test_arithmetic_and_entry_order` (verified absent across `test_backend.c`, `test_ir.c`, `test_cli.c`). Adding signed comparisons and unary `+`/`-` with `INT32_MIN` and `INT32_MAX` directly tests `cm_llvm_emit_cmp` (`slt`/`sgt`) and `cm_llvm_append_operand` formatting (`C/src/llvm_backend.c:93-94`).
    - **Branch truthiness on negative/non-1 `i32`:** Add a `CM_IR_TERM_BRANCH` test on `-42` and `7` to verify `icmp ne i32 <cond>, 0` (`C/src/llvm_backend.c:303-309`) treats all nonzero values as true.
    - **Untested negative error paths in `test_error_handling` (`C/tests/backend/test_backend.c:716-831`):**
      - `CM_IR_TERM_JUMP` / `CM_IR_TERM_BRANCH` with empty `""` or `NULL` target (`C/src/llvm_backend.c:292-302`).
@@ -147,9 +147,9 @@ Every item below was verified directly in the current codebase (`contributions/p
    - Lines `17-22` still list stages `C2`–`C7` (Lexer, Parser, Semantics, IR, LLVM Lowering, Toolchain & CLI Driver) as `Planned (NOT_STARTED)`, even though all stages are implemented and passing. Updating that table to reflect current status and cross-referencing `C/docs/TESTING.md` eliminates a visible contradiction.
 2. **`C/docs/LLVM_LOWERING.md:23` (Exact Assembly Export Check):**
    - Line `23` states the toolchain checks for `(.globl main / globl main)`, whereas `cm_line_matches_main_export` (`C/src/toolchain.c:532-556`) strictly matches `.globl` followed by whitespace and `main`. Aligning line `23` with the exact `.globl main` check (and noting `main:` at column 0) makes the spec accurate.
-3. **`C/docs/IR_REFERENCE.md:29-34` & `C/docs/CLI.md:48-56` (Edge-Case Notes & Cross-References):**
+3. **`C/docs/IR_REFERENCE.md:29-34` & `C/docs/CLI.md:21-31` (Edge-Case Notes & Cross-References):**
    - In `C/docs/IR_REFERENCE.md`, add a short concrete snippet comparing `--dump-ir` output against `--emit-backend-ir` output for `0 && (x = 1)` (illustrating `logic.rhs`, `logic.skip`, `logic.join`, and `truth`) plus a note on how `cm_gen_function` (`C/src/ir_generator.c:1079-1114`) prunes unreachable blocks before `cm_ir_validate` runs.
-   - In `C/docs/CLI.md:48-56`, clarify the exact behavior of repeated `-o` / `--backend` options (currently last-wins in `C/src/driver.c:565-596`) and link directly to `C/docs/LLVM_LOWERING.md` for `llc`/`as` staging details.
+   - In `C/docs/CLI.md:21-31`, clarify the exact behavior of repeated `-o` / `--backend` options (currently last-wins in `C/src/driver.c:565-596`) and link directly to `C/docs/LLVM_LOWERING.md` for `llc`/`as` staging details.
 
 ### 2.3 Subtle Edge-Case Gaps & Defensive Hardening Opportunities (`C/src/`)
 
