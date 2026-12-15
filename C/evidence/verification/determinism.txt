@@ -1,0 +1,4 @@
+Compiler: ./build/cminorcc
+Stable source path: evidence/showcase/source.cm
+Repeated --dump-tokens, --dump-ast, --dump-symbols, --dump-ir and --emit-backend-ir dumps compared byte-for-byte equal.
+Assembly files compared byte-for-byte: evidence/showcase/output.s and build/showcase-repeat.s (7367 bytes).

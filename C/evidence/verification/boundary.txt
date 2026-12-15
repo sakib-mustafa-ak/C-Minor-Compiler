@@ -1,0 +1,11 @@
+$ ./build/cminorcc build/boundary.cm -o build/boundary.s
+Expected exit: 0; observed exit: 0
+$ gcc -c build/boundary.s -o build/boundary.o
+Expected exit: 0; observed exit: 0
+$ gcc -no-pie build/boundary.o -o build/boundary
+Expected exit: 0; observed exit: 0
+$ ./build/boundary
+Expected exit: 0; observed exit: 0
+Bytes: 32768; non-EOF tokens: 5200.
+32 definitions; 6 parameters per helper; 64 declarations in one block.
+16 nested block and expression levels; 2048-character longest line.

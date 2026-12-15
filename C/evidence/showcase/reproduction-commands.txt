@@ -1,0 +1,19 @@
+From C/: python3 scripts/capture_showcase.py
+The capture runner asserts exit 0 except for the diagnostic example (exit 1).
+Compiler invokes: llc -O0 -mtriple=x86_64-pc-linux-gnu -filetype=asm <staging>/input.ll -o <staging>/output.s
+Publication preflight: as --64 <staging>/output.s -o <staging>/verify.o
+cp examples/showcase.cm evidence/showcase/source.cm
+./build/cminorcc --dump-tokens evidence/showcase/source.cm > evidence/showcase/tokens.txt
+./build/cminorcc --dump-ast evidence/showcase/source.cm > evidence/showcase/ast.txt
+./build/cminorcc --dump-symbols evidence/showcase/source.cm > evidence/showcase/symbols.txt
+./build/cminorcc --dump-ir evidence/showcase/source.cm > evidence/showcase/student-ir.txt
+./build/cminorcc --emit-backend-ir evidence/showcase/source.cm > evidence/showcase/backend.ll
+./build/cminorcc evidence/showcase/source.cm -o evidence/showcase/output.s
+gcc -c evidence/showcase/output.s -o evidence/showcase/output.o
+gcc -no-pie evidence/showcase/output.o -o evidence/showcase/executable
+./evidence/showcase/executable
+file evidence/showcase/executable
+readelf -h -s -d evidence/showcase/executable
+./build/cminorcc evidence/showcase/source.cm -o build/showcase-repeat.s
+cmp evidence/showcase/output.s build/showcase-repeat.s
+./build/cminorcc --check examples/invalid-forward-call.cm

@@ -1,54 +1,30 @@
 # C Minor Compiler
 
-A compiler construction course project implementing the
-C Minor language according to SRS v1.0.
+A compiler construction course project implementing the C Minor language (SRS v1.0) for Linux x86-64 (System V AMD64 ABI, ELF) using a handwritten lexer, recursive-descent parser, AST, scoped semantic analyzer, independent three-address IR, dominance validator, and LLVM 18.1.3 backend.
 
-## Technology Stack
+## Repository Layout
 
-- Python 3.12.3
-- Handwritten lexer
-- Recursive descent parser
-- Custom semantic analyzer
-- Independent three-address intermediate representation
-- LLVM 18.1.3 backend
-- GCC and GNU Binutils
-- Ubuntu 24.04 LTS (WSL2)
+- **`C/` — Primary Academic C17 Implementation (`cminorcc 2.0.0-c17`):**
+  Standalone ISO C17 compiler (`C/build/cminorcc`) and Studio inspection bridge (`C/build/cminor-studio-inspect`) with **zero Python runtime dependency** (`ldd` links only `libc.so.6`). Verified with **8/8** C test suites, **ASan+UBSan+LSan** (`0` errors, `0` leaks), **118/118** acceptance cases (`59` native ELF + `59` negative), **163/163 + 17/17** robustness cases, **146/146** differential parity vs `Python/`, **32,768**-byte boundary gate, offline seccomp clean-copy verification, and **8/8** Studio tests.
+- **`Python/` — Preserved v1.0 Behavioral Reference (`v1.0` / `49f9be3`):**
+  The untouched Python 3.12 v1.0 baseline retained for differential validation.
 
-## Target
+> **Academic & Attribution Honesty Note:** Of the 98 compulsory SRS requirements in [C/docs/TRACEABILITY.csv](C/docs/TRACEABILITY.csv), **87** are technically `PASS` and **11** remain `REVIEW_REQUIRED` pending student walkthroughs, oral explanations, Shahedul Islam Bijoy's Git attribution confirmation (**PENDING**), and course staff acceptance. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [C/docs/AI_ASSISTANCE.md](C/docs/AI_ASSISTANCE.md).
 
-Linux x86-64, System V AMD64 ABI, ELF.
+## Root `make` Entry Points
 
-## Development status
+Default root targets now run the primary **C17** implementation (`C/`):
 
-The handwritten lexer, parser and AST are approved for the M2 milestone. Semantic analysis is technically approved for M3. The independent IR is technically approved for M4. The native backend is technically approved for M5. M6 is technically approved. The verified compulsory baseline is preserved at commit `439ca47`. Student ownership, expected-result review and final acceptance remain open. The LLVM installation smoke test used hand-authored LLVM IR.
+- `make build` — build `C/build/cminorcc` and `C/build/cminor-studio-inspect` (`$(MAKE) -C C build`)
+- `make test` — run all 8 C17 unit, CLI, and studio-inspect suites (`$(MAKE) -C C test`)
+- `make verify` — run `build`, `test`, `acceptance`, `robustness`, `sanitize`, and `demo` (`$(MAKE) -C C verify`)
+- `make demo` — capture and execute the native C17 ELF showcase (`$(MAKE) -C C demo`)
+- `make studio` — start optional CMinor Studio backed by the C17 binaries (`$(MAKE) -C C studio`)
 
-Run the regression suite and reproduce the native showcase from the repository root.
+Explicit C17 targets: `make c-build`, `make c-test`, `make c-acceptance`, `make c-robustness`, `make c-sanitize`, `make c-demo`, `make c-verify`, `make c-studio`.
 
-```bash
-make build
-make verify
-./cminorcc --check examples/shadowing.cm
-./cminorcc --dump-symbols examples/shadowing.cm
-./cminorcc --dump-ir examples/showcase.cm
-make demo
-```
+Preserved Python v1.0 reference targets: `make python-build`, `make python-test`, `make python-robustness`, `make python-demo`, `make python-verify`, `make python-studio`, `make python-stage`.
 
-See the [project status](docs/PROJECT_STATUS.md), [architecture](docs/architecture.md) and [verification plan](docs/implementation-plan.md).
+## Documentation
 
-See the [CLI reference](docs/CLI.md), [LLVM lowering](docs/LLVM_LOWERING.md), and [M5 review](docs/M5_REVIEW.md). Native verification uses Python 3.12, LLVM 18.1.3, GCC and GNU Binutils on Linux x86-64.
-
-The [M6 audit](docs/M6_REVIEW.md) records 118 functional cases and 163 timed robustness cases. See the [user guide](docs/USER_GUIDE.md), [developer report](docs/DEVELOPER_REPORT.md), [test evidence](docs/TESTING.md), and [submission manifest](docs/SUBMISSION_MANIFEST.md).
-
-## Optional CMinor Studio
-
-Run `make studio` and open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The same address works from Windows with WSL localhost forwarding. Stop with Ctrl+C.
-
-Studio is a single loopback-only Python server with local HTML/CSS/JavaScript. It adapts the compiler's actual tokens, AST, scopes, independent IR and native backend artifacts. It provides a source editor, interactive inspectors, CFG, downloadable LLVM IR and assembly, diagnostic navigation, a verification dashboard, and execution of unchanged digest-verified bundled examples. The CLI and compulsory release staging remain independent of it.
-
-[Studio guide and five-minute demo](docs/STUDIO.md) · [Browser and integration evidence](docs/M7_REVIEW.md)
-
-![CMinor Studio showing the verified showcase and its actual control-flow graph](evidence/studio/studio-workspace-1366.png)
-
-## Release handoff
-
-See the [submission manifest](docs/SUBMISSION_MANIFEST.md), [student checklist](docs/STUDENT_REVIEW_CHECKLIST.md), [viva guide](docs/VIVA_PREPARATION.md) and [presentation content](presentation/SHOWCASE_CONTENT.md). `C-Minor-Compiler-v1.0.zip` is the showcase package version. The bundled compiler still reports `cminorcc 0.5.0 (C Minor SRS 1.0)`. Human review obligations remain open.
+Start at [C/README.md](C/README.md), [C/docs/USER_GUIDE.md](C/docs/USER_GUIDE.md), [C/docs/FINAL_HANDOVER.md](C/docs/FINAL_HANDOVER.md), and [C/docs/VIVA_PREPARATION.md](C/docs/VIVA_PREPARATION.md).

@@ -1,0 +1,187 @@
+function #1 fact(v2:int) -> int
+  parameter v2 n:int
+  entry.0:
+    t1 = read v2
+    t2 = t1 < 2
+    branch t2 ? if.then.1 : if.end.2
+  if.then.1:
+    return 1
+  if.end.2:
+    t3 = read v2
+    t4 = read v2
+    t5 = t4 - 1
+    t6 = call #1(t5)
+    t7 = t3 * t6
+    return t7
+end
+function #3 combine(v4:int, v5:int) -> int
+  parameter v4 a:int
+  parameter v5 b:int
+  entry.0:
+    t1 = read v4
+    t2 = t1 * 10
+    t3 = read v5
+    t4 = t2 + t3
+    return t4
+end
+function #6 main() -> int
+  local v7 x:int
+  local v8 operand:int
+  local v9 argument:int
+  merge merge1 logical result:int
+  local v10 sum:int
+  local v11 i:int
+  local v12 steps:int
+  local v13 sum:int
+  local v14 touched:int
+  merge merge2 logical result:int
+  merge merge3 logical result:int
+  merge merge4 logical result:int
+  merge merge5 logical result:int
+  entry.0:
+    write v7, 1
+    t1 = read v7
+    write v7, 4
+    t2 = t1 + 4
+    write v8, t2
+    write v7, 1
+    t3 = read v7
+    write v7, 3
+    t4 = call #3(t3, 3)
+    write v9, t4
+    t5 = read v8
+    t6 = t5 != 5
+    branch t6 ? logic.skip.2 : logic.rhs.1
+  logic.rhs.1:
+    t7 = read v9
+    t8 = t7 != 13
+    t9 = truth t8
+    write merge1, t9
+    jump logic.join.3
+  logic.skip.2:
+    write merge1, 1
+    jump logic.join.3
+  logic.join.3:
+    t10 = read merge1
+    branch t10 ? if.then.4 : if.end.5
+  if.then.4:
+    return 1
+  if.end.5:
+    write v10, 0
+    write v11, 0
+    jump for.cond.6
+  for.cond.6:
+    t11 = read v11
+    t12 = t11 < 5
+    branch t12 ? for.body.7 : for.end.9
+  for.body.7:
+    t13 = read v11
+    t14 = t13 == 1
+    branch t14 ? if.then.10 : if.end.11
+  for.update.8:
+    t20 = read v11
+    t21 = t20 + 1
+    write v11, t21
+    jump for.cond.6
+  for.end.9:
+    write v12, 0
+    jump while.cond.14
+  if.then.10:
+    jump for.update.8
+  if.end.11:
+    t15 = read v11
+    t16 = t15 == 4
+    branch t16 ? if.then.12 : if.end.13
+  if.then.12:
+    jump for.end.9
+  if.end.13:
+    t17 = read v10
+    t18 = read v11
+    t19 = t17 + t18
+    write v10, t19
+    jump for.update.8
+  while.cond.14:
+    t22 = read v12
+    t23 = t22 < 3
+    branch t23 ? while.body.15 : while.end.16
+  while.body.15:
+    t24 = read v12
+    t25 = t24 + 1
+    write v12, t25
+    t26 = read v12
+    t27 = t26 == 2
+    branch t27 ? if.then.17 : if.end.18
+  while.end.16:
+    write v14, 0
+    branch 0 ? logic.rhs.19 : logic.skip.20
+  if.then.17:
+    jump while.cond.14
+  if.end.18:
+    write v13, 99
+    t28 = read v13
+    t29 = t28 + 1
+    write v13, t29
+    jump while.cond.14
+  logic.rhs.19:
+    t30 = call #1(3)
+    write v14, t30
+    t31 = truth t30
+    write merge2, t31
+    jump logic.join.21
+  logic.skip.20:
+    write merge2, 0
+    jump logic.join.21
+  logic.join.21:
+    t32 = read merge2
+    branch t32 ? if.then.22 : if.end.23
+  if.then.22:
+    return 2
+  if.end.23:
+    branch 1 ? logic.skip.25 : logic.rhs.24
+  logic.rhs.24:
+    write v14, 5
+    t33 = truth 5
+    write merge3, t33
+    jump logic.join.26
+  logic.skip.25:
+    write merge3, 1
+    jump logic.join.26
+  logic.join.26:
+    t34 = read merge3
+    t35 = ! t34
+    branch t35 ? if.then.27 : if.end.28
+  if.then.27:
+    return 3
+  if.end.28:
+    t36 = read v10
+    t37 = t36 != 5
+    branch t37 ? logic.skip.30 : logic.rhs.29
+  logic.rhs.29:
+    t38 = call #1(5)
+    t39 = t38 != 120
+    t40 = truth t39
+    write merge4, t40
+    jump logic.join.31
+  logic.skip.30:
+    write merge4, 1
+    jump logic.join.31
+  logic.join.31:
+    t41 = read merge4
+    branch t41 ? logic.skip.33 : logic.rhs.32
+  logic.rhs.32:
+    t42 = read v14
+    t43 = t42 != 0
+    t44 = truth t43
+    write merge5, t44
+    jump logic.join.34
+  logic.skip.33:
+    write merge5, 1
+    jump logic.join.34
+  logic.join.34:
+    t45 = read merge5
+    branch t45 ? if.then.35 : if.end.36
+  if.then.35:
+    return 4
+  if.end.36:
+    return 0
+end

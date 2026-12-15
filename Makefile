@@ -1,30 +1,65 @@
-PYTHON := python3
-export PYTHONDONTWRITEBYTECODE := 1
+.PHONY: build test verify demo studio \
+	python-build python-test python-robustness python-demo python-verify python-studio python-stage \
+	c-build c-test c-acceptance c-robustness c-sanitize c-demo c-verify c-studio
 
-.PHONY: build test robustness demo verify stage
+.DEFAULT_GOAL := build
+
 build:
-	@test -x ./cminorcc
-	@$(PYTHON) -c 'from pathlib import Path; files = sorted(Path("compiler").glob("*.py")) + [Path("cminorcc")]; [compile(p.read_bytes(), str(p), "exec") for p in files]; print(f"Python syntax checked: {len(files)} files")'
-	@./cminorcc --capabilities
-	@gcc --version
-	@as --version
+	$(MAKE) -C C build
 
 test:
-	$(PYTHON) -m unittest discover -s tests -v
+	$(MAKE) -C C test
 
-robustness:
-	@mkdir -p build
-	$(PYTHON) -m tests.robustness > build/robustness.json
+verify:
+	$(MAKE) -C C verify
 
 demo:
-	$(PYTHON) -m tests.capture_native
-	@cat evidence/showcase/execution-result.txt
+	$(MAKE) -C C demo
 
-verify: build test robustness demo
-
-stage:
-	$(PYTHON) scripts/stage_release.py build/submission
-
-.PHONY: studio
 studio:
-	$(PYTHON) -m studio.server
+	$(MAKE) -C C studio
+
+python-build:
+	$(MAKE) -C Python build
+
+python-test:
+	$(MAKE) -C Python test
+
+python-robustness:
+	$(MAKE) -C Python robustness
+
+python-demo:
+	$(MAKE) -C Python demo
+
+python-verify:
+	$(MAKE) -C Python verify
+
+python-studio:
+	$(MAKE) -C Python studio
+
+python-stage:
+	$(MAKE) -C Python stage
+
+c-build:
+	$(MAKE) -C C build
+
+c-test:
+	$(MAKE) -C C test
+
+c-acceptance:
+	$(MAKE) -C C acceptance
+
+c-robustness:
+	$(MAKE) -C C robustness
+
+c-sanitize:
+	$(MAKE) -C C sanitize
+
+c-demo:
+	$(MAKE) -C C demo
+
+c-verify:
+	$(MAKE) -C C verify
+
+c-studio:
+	$(MAKE) -C C studio

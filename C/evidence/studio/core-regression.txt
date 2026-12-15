@@ -1,0 +1,39 @@
+build/release/bin/test_foundation
+foundation tests: ALL PASSED
+build/release/bin/test_lexer
+lexer tests: ALL PASSED
+build/release/bin/test_parser
+parser tests: ALL PASSED
+build/release/bin/test_semantics
+semantics tests: ALL PASSED
+build/release/bin/test_ir
+ir tests: ALL PASSED
+build/release/bin/test_backend
+backend tests: ALL PASSED
+CMINORCC_BIN=build/release/bin/cminorcc build/release/bin/test_cli
+cli tests: ALL PASSED
+studio-inspect tests: ALL PASSED
+--- SANITIZE ---
+ASAN_OPTIONS=detect_leaks=1 make BUILD=asan test test-stress
+make[1]: Entering directory '/home/sakib/projects/c-minor-worktrees/agent-c-studio/C'
+build/asan/bin/test_foundation
+foundation tests: ALL PASSED
+build/asan/bin/test_lexer
+lexer tests: ALL PASSED
+build/asan/bin/test_parser
+parser tests: ALL PASSED
+build/asan/bin/test_semantics
+semantics tests: ALL PASSED
+build/asan/bin/test_ir
+ir tests: ALL PASSED
+build/asan/bin/test_backend
+backend tests: ALL PASSED
+CMINORCC_BIN=build/asan/bin/cminorcc build/asan/bin/test_cli
+cli tests: ALL PASSED
+studio-inspect tests: ALL PASSED
+CMINORCC_BIN=build/asan/bin/cminorcc build/asan/bin/test_stress
+/tmp/cminor-stress-MRRfSf/bad.cm:1:1: error [UNSUPPORTED_PREPROCESSING_DIRECTIVE]: preprocessing directives are outside C Minor
+/tmp/cminor-stress-MRRfSf/missing.cm: error [IO_ERROR]: No such file or directory
+cminorcc: error [COMMAND_ERROR]: argument --dump-ir: not allowed with argument --check
+stress tests: ALL PASSED
+make[1]: Leaving directory '/home/sakib/projects/c-minor-worktrees/agent-c-studio/C'

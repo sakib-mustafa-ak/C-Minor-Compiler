@@ -1,0 +1,12 @@
+test_binaries_exist (studio.test_studio.IsolationTests.test_binaries_exist) ... ok
+test_zero_python_compiler_imports (studio.test_studio.IsolationTests.test_zero_python_compiler_imports) ... ok
+test_all_examples_and_failed_stage (studio.test_studio.PipelineTests.test_all_examples_and_failed_stage) ... ok
+test_structured_outputs_match_cli (studio.test_studio.PipelineTests.test_structured_outputs_match_cli) ... ok
+test_trusted_examples_require_matching_bundled_digests (studio.test_studio.PipelineTests.test_trusted_examples_require_matching_bundled_digests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.673s
+
+OK
+--- OFFLINE INSPECT ---
+studio-inspect tests: ALL PASSED

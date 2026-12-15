@@ -1,0 +1,155 @@
+Fresh C-only source export: 61 allowlisted files
+Initial tree has no Python/, no docs/SRS.txt, no build/, no evidence/, and no .git metadata.
+Effective UID: 1000; HOME is empty; only /usr/bin and /bin on PATH.
+$ python3 scripts/without_network.py python3 -c 
+import errno
+import socket
+try:
+    socket.socket()
+except PermissionError as error:
+    assert error.errno == errno.EPERM
+    print("Network probe: socket() denied with EPERM")
+else:
+    raise SystemExit("Network filter failed")
+
+Network probe: socket() denied with EPERM
+$ make --version
+GNU Make 4.3
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2020 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+$ python3 scripts/without_network.py make build test acceptance robustness demo
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/arena.c -o build/release/obj/arena.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/strbuf.c -o build/release/obj/strbuf.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/diagnostics.c -o build/release/obj/diagnostics.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/source.c -o build/release/obj/source.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/tokens.c -o build/release/obj/tokens.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/lexer.c -o build/release/obj/lexer.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/ast.c -o build/release/obj/ast.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/parser.c -o build/release/obj/parser.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/symbols.c -o build/release/obj/symbols.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/semantics.c -o build/release/obj/semantics.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/ir.c -o build/release/obj/ir.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/ir_generator.c -o build/release/obj/ir_generator.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/ir_validator.c -o build/release/obj/ir_validator.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/llvm_backend.c -o build/release/obj/llvm_backend.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/toolchain.c -o build/release/obj/toolchain.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/driver.c -o build/release/obj/driver.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c src/main.c -o build/release/obj/main.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/tokens.o build/release/obj/lexer.o build/release/obj/ast.o build/release/obj/parser.o build/release/obj/symbols.o build/release/obj/semantics.o build/release/obj/ir.o build/release/obj/ir_generator.o build/release/obj/ir_validator.o build/release/obj/llvm_backend.o build/release/obj/toolchain.o build/release/obj/driver.o build/release/obj/main.o -o build/release/bin/cminorcc 
+cp build/release/bin/cminorcc build/cminorcc
+./build/cminorcc --capabilities
+Language: course C Minor, SRS 1.0
+Target: x86_64-pc-linux-gnu, System V AMD64 ABI, ELF
+Backend: llvm (llc), Ubuntu LLVM version 18.1.3
+Input: one self-contained .cm or .c file; ASCII source; LF or CRLF
+Supported: signed 32-bit int, void functions, decimal literals 0..2147483647,
+  locals and nested scopes, prototypes, direct calls and recursion,
+  assignment, arithmetic, comparisons, short-circuit logic, blocks,
+  if/else, while, for, break, continue and return
+Excluded: preprocessing (disabled), source splicing, nondecimal/quoted literals,
+  other scalar types, arrays, pointers, aggregates, globals, external functions,
+  variadics, casts, bitwise/shift/compound assignment operators and advanced statements
+Limits: 1048576 source bytes, 128 active parser nesting levels,
+  6 int parameters per function, 15-second timeout per external tool.
+  No separate token, function-count, local-count or line-length caps within the source limit.
+Optional extensions: none
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/foundation/test_foundation.c -o build/release/obj/test_foundation.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/test_foundation.o -o build/release/bin/test_foundation 
+build/release/bin/test_foundation
+foundation tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/lexer/test_lexer.c -o build/release/obj/test_lexer.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/tokens.o build/release/obj/lexer.o build/release/obj/test_lexer.o -o build/release/bin/test_lexer 
+build/release/bin/test_lexer
+lexer tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/parser/test_parser.c -o build/release/obj/test_parser.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/tokens.o build/release/obj/lexer.o build/release/obj/ast.o build/release/obj/parser.o build/release/obj/test_parser.o -o build/release/bin/test_parser 
+build/release/bin/test_parser
+parser tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/semantics/test_semantics.c -o build/release/obj/test_semantics.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/tokens.o build/release/obj/lexer.o build/release/obj/ast.o build/release/obj/parser.o build/release/obj/symbols.o build/release/obj/semantics.o build/release/obj/test_semantics.o -o build/release/bin/test_semantics 
+build/release/bin/test_semantics
+semantics tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/ir/test_ir.c -o build/release/obj/test_ir.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/tokens.o build/release/obj/lexer.o build/release/obj/ast.o build/release/obj/parser.o build/release/obj/symbols.o build/release/obj/semantics.o build/release/obj/ir.o build/release/obj/ir_generator.o build/release/obj/ir_validator.o build/release/obj/llvm_backend.o build/release/obj/test_ir.o -o build/release/bin/test_ir 
+build/release/bin/test_ir
+ir tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/backend/test_backend.c -o build/release/obj/test_backend.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/llvm_backend.o build/release/obj/test_backend.o -o build/release/bin/test_backend 
+build/release/bin/test_backend
+backend tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 -c tests/cli/test_cli.c -o build/release/obj/test_cli.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O2 build/release/obj/arena.o build/release/obj/strbuf.o build/release/obj/diagnostics.o build/release/obj/source.o build/release/obj/tokens.o build/release/obj/lexer.o build/release/obj/ast.o build/release/obj/parser.o build/release/obj/symbols.o build/release/obj/semantics.o build/release/obj/ir.o build/release/obj/ir_generator.o build/release/obj/ir_validator.o build/release/obj/llvm_backend.o build/release/obj/toolchain.o build/release/obj/driver.o build/release/obj/test_cli.o -o build/release/bin/test_cli 
+CMINORCC_BIN=build/release/bin/cminorcc build/release/bin/test_cli
+cli tests: ALL PASSED
+python3 tests/acceptance/run_acceptance.py --bin ./build/cminorcc --json-out evidence/verification/acceptance.json
+python3 tests/robustness/run_robustness.py --bin ./build/cminorcc --json-out evidence/verification/robustness.json
+python3 scripts/capture_showcase.py --bin ./build/cminorcc
+$ ./build/cminorcc evidence/showcase/source.cm -o evidence/showcase/output.s
+Expected exit: 0; observed exit: 0
+$ gcc -c evidence/showcase/output.s -o evidence/showcase/output.o
+Expected exit: 0; observed exit: 0
+$ gcc -no-pie evidence/showcase/output.o -o evidence/showcase/executable
+Expected exit: 0; observed exit: 0
+$ ./evidence/showcase/executable
+Expected exit: 0; observed exit: 0
+Acceptance: 118/118 passed (positive 59/59, negative 59/59)
+Robustness: 163/163 known-invalid passed, 17/17 C memory-safety passed, 0 timeouts, 0 crashes
+$ python3 scripts/without_network.py make sanitize
+ASAN_OPTIONS=detect_leaks=1 make BUILD=asan test test-stress
+make[1]: Entering directory '/tmp/cminor-c-clean-aojr2_ht/C'
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/arena.c -o build/asan/obj/arena.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/strbuf.c -o build/asan/obj/strbuf.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/diagnostics.c -o build/asan/obj/diagnostics.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/source.c -o build/asan/obj/source.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/foundation/test_foundation.c -o build/asan/obj/test_foundation.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/test_foundation.o -o build/asan/bin/test_foundation -fsanitize=address,undefined
+build/asan/bin/test_foundation
+foundation tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/tokens.c -o build/asan/obj/tokens.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/lexer.c -o build/asan/obj/lexer.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/lexer/test_lexer.c -o build/asan/obj/test_lexer.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/test_lexer.o -o build/asan/bin/test_lexer -fsanitize=address,undefined
+build/asan/bin/test_lexer
+lexer tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/ast.c -o build/asan/obj/ast.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/parser.c -o build/asan/obj/parser.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/parser/test_parser.c -o build/asan/obj/test_parser.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/ast.o build/asan/obj/parser.o build/asan/obj/test_parser.o -o build/asan/bin/test_parser -fsanitize=address,undefined
+build/asan/bin/test_parser
+parser tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/symbols.c -o build/asan/obj/symbols.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/semantics.c -o build/asan/obj/semantics.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/semantics/test_semantics.c -o build/asan/obj/test_semantics.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/ast.o build/asan/obj/parser.o build/asan/obj/symbols.o build/asan/obj/semantics.o build/asan/obj/test_semantics.o -o build/asan/bin/test_semantics -fsanitize=address,undefined
+build/asan/bin/test_semantics
+semantics tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/ir.c -o build/asan/obj/ir.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/ir_generator.c -o build/asan/obj/ir_generator.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/ir_validator.c -o build/asan/obj/ir_validator.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/llvm_backend.c -o build/asan/obj/llvm_backend.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/ir/test_ir.c -o build/asan/obj/test_ir.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/ast.o build/asan/obj/parser.o build/asan/obj/symbols.o build/asan/obj/semantics.o build/asan/obj/ir.o build/asan/obj/ir_generator.o build/asan/obj/ir_validator.o build/asan/obj/llvm_backend.o build/asan/obj/test_ir.o -o build/asan/bin/test_ir -fsanitize=address,undefined
+build/asan/bin/test_ir
+ir tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/backend/test_backend.c -o build/asan/obj/test_backend.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/llvm_backend.o build/asan/obj/test_backend.o -o build/asan/bin/test_backend -fsanitize=address,undefined
+build/asan/bin/test_backend
+backend tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/toolchain.c -o build/asan/obj/toolchain.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/driver.c -o build/asan/obj/driver.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c src/main.c -o build/asan/obj/main.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/ast.o build/asan/obj/parser.o build/asan/obj/symbols.o build/asan/obj/semantics.o build/asan/obj/ir.o build/asan/obj/ir_generator.o build/asan/obj/ir_validator.o build/asan/obj/llvm_backend.o build/asan/obj/toolchain.o build/asan/obj/driver.o build/asan/obj/main.o -o build/asan/bin/cminorcc -fsanitize=address,undefined
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/cli/test_cli.c -o build/asan/obj/test_cli.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/ast.o build/asan/obj/parser.o build/asan/obj/symbols.o build/asan/obj/semantics.o build/asan/obj/ir.o build/asan/obj/ir_generator.o build/asan/obj/ir_validator.o build/asan/obj/llvm_backend.o build/asan/obj/toolchain.o build/asan/obj/driver.o build/asan/obj/test_cli.o -o build/asan/bin/test_cli -fsanitize=address,undefined
+CMINORCC_BIN=build/asan/bin/cminorcc build/asan/bin/test_cli
+cli tests: ALL PASSED
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -c tests/stress/test_stress.c -o build/asan/obj/test_stress.o
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined build/asan/obj/arena.o build/asan/obj/strbuf.o build/asan/obj/diagnostics.o build/asan/obj/source.o build/asan/obj/tokens.o build/asan/obj/lexer.o build/asan/obj/ast.o build/asan/obj/parser.o build/asan/obj/symbols.o build/asan/obj/semantics.o build/asan/obj/ir.o build/asan/obj/ir_generator.o build/asan/obj/ir_validator.o build/asan/obj/llvm_backend.o build/asan/obj/toolchain.o build/asan/obj/driver.o build/asan/obj/test_stress.o -o build/asan/bin/test_stress -fsanitize=address,undefined
+CMINORCC_BIN=build/asan/bin/cminorcc build/asan/bin/test_stress
+stress tests: ALL PASSED
+make[1]: Leaving directory '/tmp/cminor-c-clean-aojr2_ht/C'
+Sanitize (ASan+UBSan+LSan) also succeeded inside the inherited seccomp network filter.
+Clean-copy offline verification completed with exit 0.

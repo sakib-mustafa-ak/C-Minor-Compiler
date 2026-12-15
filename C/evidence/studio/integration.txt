@@ -1,0 +1,67 @@
+test_check_compile_and_run_stream (studio.test_studio.HTTPTests.test_check_compile_and_run_stream) ... 127.0.0.1 - - [15/Dec/2026 11:23:03] "POST /api/compile HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:03] "POST /api/compile HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:03] "POST /api/compile HTTP/1.1" 200 -
+ok
+test_request_guardrails (studio.test_studio.HTTPTests.test_request_guardrails) ... 127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 415 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 413 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "POST /api/compile HTTP/1.1" 409 -
+ok
+test_routes_and_report (studio.test_studio.HTTPTests.test_routes_and_report) ... 127.0.0.1 - - [15/Dec/2026 11:23:04] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /studio.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /studio.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /api/workspace HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /docs/architecture HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /docs/contract HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /api/workspace HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /api/verification HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /docs/../SRS.txt HTTP/1.1" 404 -
+127.0.0.1 - - [15/Dec/2026 11:23:04] "GET /docs/guide HTTP/1.1" 404 -
+ok
+test_binaries_exist (studio.test_studio.IsolationTests.test_binaries_exist) ... ok
+test_zero_python_compiler_imports (studio.test_studio.IsolationTests.test_zero_python_compiler_imports) ... ok
+test_all_examples_and_failed_stage (studio.test_studio.PipelineTests.test_all_examples_and_failed_stage) ... ok
+test_structured_outputs_match_cli (studio.test_studio.PipelineTests.test_structured_outputs_match_cli) ... ok
+test_trusted_examples_require_matching_bundled_digests (studio.test_studio.PipelineTests.test_trusted_examples_require_matching_bundled_digests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.222s
+
+OK
+--- ASAN ---
+test_check_compile_and_run_stream (studio.test_studio.HTTPTests.test_check_compile_and_run_stream) ... 127.0.0.1 - - [15/Dec/2026 11:23:05] "POST /api/compile HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:05] "POST /api/compile HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:05] "POST /api/compile HTTP/1.1" 200 -
+ok
+test_request_guardrails (studio.test_studio.HTTPTests.test_request_guardrails) ... 127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 415 -
+127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 413 -
+127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 403 -
+127.0.0.1 - - [15/Dec/2026 11:23:06] "POST /api/compile HTTP/1.1" 409 -
+ok
+test_routes_and_report (studio.test_studio.HTTPTests.test_routes_and_report) ... 127.0.0.1 - - [15/Dec/2026 11:23:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /studio.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /studio.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /api/workspace HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /docs/architecture HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /docs/contract HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /api/workspace HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /api/verification HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /docs/../SRS.txt HTTP/1.1" 404 -
+127.0.0.1 - - [15/Dec/2026 11:23:07] "GET /docs/guide HTTP/1.1" 404 -
+ok
+test_binaries_exist (studio.test_studio.IsolationTests.test_binaries_exist) ... ok
+test_zero_python_compiler_imports (studio.test_studio.IsolationTests.test_zero_python_compiler_imports) ... ok
+test_all_examples_and_failed_stage (studio.test_studio.PipelineTests.test_all_examples_and_failed_stage) ... ok
+test_structured_outputs_match_cli (studio.test_studio.PipelineTests.test_structured_outputs_match_cli) ... ok
+test_trusted_examples_require_matching_bundled_digests (studio.test_studio.PipelineTests.test_trusted_examples_require_matching_bundled_digests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.501s
+
+OK
