@@ -1,0 +1,8 @@
+# Known Limitations & Open Obligations
+
+1. **Target & Toolchain Scope:** Verified strictly on Ubuntu 24.04 Linux x86-64 (System V AMD64 ABI) with `gcc` 13.3.0, Ubuntu LLVM `llc` 18.1.3, and GNU Binutils 2.42 (`as`). Other architectures, operating systems, and LLVM releases remain unverified.
+2. **Error Recovery Bounds:** `cm_parse` (`C/src/parser.c`) performs top-level function-boundary recovery (`cm_parser_recover_external`) and stops after `CM_MAX_SYNTAX_ERRORS = 8` errors; malformed functions beyond that limit are not reported. `cm_analyze` (`C/src/semantics.c`) halts on the first semantic error.
+3. **Resource & Nesting Caps:** Source input is capped at `CM_MAX_SOURCE_BYTES = 1,048,576` bytes (`1 MiB`) and parser recursion at `CM_MAX_NESTING = 128` active levels (shared across nested blocks, statements, and expressions). Each external backend subprocess has a `15`-second timeout (`CM_TOOL_TIMEOUT_SEC`), while automated test runners enforce `5`-second timeouts.
+4. **Language Undefined Behavior:** C Minor defines no runtime outcome for signed 32-bit overflow, division/modulo by zero, `INT_MIN / -1`, or reading uninitialized local variables.
+5. **Studio Accessibility & Scope:** Studio (`C/studio/`) binds loopback only, limits editor inputs to `48 KiB`, and requires exact SHA256 matches in `C/studio/trusted-examples.json` for native execution; arbitrary edited code cannot be executed through the browser. A full assistive screen-reader audit has not been performed.
+6. **Open Academic & Attribution Gates:** **11** of 98 requirements in `C/docs/TRACEABILITY.csv` remain `REVIEW_REQUIRED` pending student walkthroughs, oral viva explanations, Bijoy's Git attribution confirmation, and course staff acceptance.
